@@ -1,0 +1,66 @@
+# Accessibility policy
+
+What holds for every Hissi product — iOS app, Android app, website. Hissi is
+built for people who depend on elevators, so accessibility is the core of the
+product, not an add-on.
+
+Each repo's `ACCESSIBILITY.md` stays self-contained for what is specific to it:
+what the code does today, supported environments, known barriers, platform
+contributor rules and how to report. This file is normative for the shared
+parts; on a conflict, fix the repo file.
+
+## Target
+
+- **WCAG 2.2 Level AA** is the required minimum for every change.
+- **Level AAA is a bonus goal**: met wherever feasible (e.g. 7:1 text contrast,
+  1.4.6; 44 by 44 targets, 2.5.5; no timing, 2.2.3; focus not obscured at all,
+  2.4.12). Missing AAA alone does not block a release.
+- No product has been formally audited. Each repo's Known barriers section
+  lists where it falls short.
+- An AA barrier in a core flow (favorites, search, status, detail, widgets,
+  alerts) is a bug and takes priority over new features.
+
+## Shared rules
+
+| Rule | Detail | Req. |
+|---|---|---|
+| Status is never colour alone | Every status has its own shape (circle with check, square with question mark, cross) plus a word. The same on every surface and platform | Q2, FR7 |
+| Unknown is never shown as working | Includes aggregate verdicts: no false all-clear | D3 |
+| Screen reader first | One element per row, card or widget unit, with a sentence that makes sense on its own, status spoken as words; network badges spelled out ("U-Bahn", not "U") | Q2 |
+| Contrast is tested, not eyeballed | Text colours 7:1 where they carry the tint, status text at least 4.5:1, status symbols at least 3:1 on every ground; guarded by a unit test in the apps | Q6 |
+| Target size | 44 pt / dp / CSS px is the goal for every control; 24 is the AA floor | Q6 |
+| No gesture-only action | Drag, swipe, long press and pull each have a single-tap or accessibility-action alternative | — |
+| Status changes are announced | Errors, pending refresh and results that appear without focus moving go through a live region or announcement; routine polls speak only on a real change | — |
+| Text scales | System text styles, no fixed heights on text that can grow; checked at the largest setting | — |
+| Motion is optional | Non-essential animation respects the reduced-motion setting | — |
+| Permissions in context | Location and notification prompts only after a tap on the matching control | FR19 |
+| Languages | German (source) and English | Q1 |
+
+Shared vocabulary (palette, status shapes and words, spoken labels) is kept in
+step across the three repos.
+
+## Reporting and tracking
+
+- One tracker for all three products:
+  [a11yland/Hissi-Web issues](https://github.com/a11yland/Hissi-Web/issues).
+- Every accessibility issue carries the `a11y` label, plus `iOS` or `Android`
+  for the apps. Maintainers add labels a reporter cannot set.
+- Without a GitHub account: the e-mail address on
+  [hissi.app/support](https://hissi.app/support/) (English:
+  [hissi.app/en/support](https://hissi.app/en/support/)); a maintainer files
+  the issue.
+
+## Ownership
+
+The a11yland maintainers (Kobe) own accessibility for all Hissi products: they
+triage `a11y` issues, decide AAA judgment calls and release blockers.
+Contributors are responsible for the accessibility of their own changes.
+
+## Maintenance
+
+- Each repo reviews its `ACCESSIBILITY.md` with every UI change and before a
+  release, and keeps Known barriers in step with the open `a11y` issues.
+- Store declarations (App Store Accessibility Nutrition Labels, Play listing)
+  are re-checked after a release that touches UI; a claim that no longer holds
+  is removed.
+- Revisit the target when WCAG or platform accessibility guidance changes.
