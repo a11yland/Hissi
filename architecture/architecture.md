@@ -35,6 +35,7 @@ Same names on both platforms unless noted.
 | `SearchGrouping`, `TransitRegion`, `TransitNetwork` | region → station → network grouping |
 | `NearbyStations` | on-device distance sort over the catalog |
 | `ElevatorSummary` | the aggregate verdict |
+| `StatusExpiry` | presents a status without a recent successful check as unknown |
 | `FavoritesOrdering` | displayed order of the favorites |
 | `LiveStatus` (iOS) / `DisruptionAlert` (Android) | alert transition rules |
 | `RefreshInterval` | cadences |
@@ -144,8 +145,14 @@ every surface.
 
 Precedence is broken → unknown → all-clear. "No favorites" is its own case:
 with nothing to monitor, "Alle in Betrieb" would be a false all-clear.
-Expiry of a verdict whose last check is too old (FR14a) is specified but not
-implemented yet.
+**Expiry** (`StatusExpiry`, FR14a): before a widget or complication renders,
+every elevator whose last successful check (`lastChecked`) is four refresh
+intervals old (`RefreshInterval`, 2 h) is presented as unknown, without its
+reason and "seit …" — so a surface that shows no time cannot repeat an old
+all-clear. Only what is drawn changes; stores and caches keep the values. The
+app's own lists do not expire, they show "Geprüft …" instead. iOS schedules
+a timeline entry at each expiry so the surface flips without a reload; Glance
+cannot, an Android widget flips on its next render.
 
 ## Favorites order
 
@@ -157,7 +164,7 @@ it), alternatively `recentlyAdded` or `manual` (set implicitly by dragging).
 
 ## Refreshing
 
-`RefreshInterval`: every 30 min, on app open and foreground, on demand, and in
+`RefreshInterval` (cadence, status expiry): every 30 min, on app open and foreground, on demand, and in
 the background within the platform's budget (FR5, Q5). Every refresh is the one
 targeted request and ends in the same fan-out to all surfaces. Status requests
 bypass HTTP caches, so a live poll never returns cached data. How background

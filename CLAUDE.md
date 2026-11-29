@@ -18,4 +18,7 @@ for the index). No build, no tests.
   Seed catalog and test fixtures are owned by Hissi-iOS and copied to
   Hissi-Android.
 - The privacy policy is not here: Hissi-Web owns and publishes it.
+- This repo's issue tracker is the one for both apps: label `iOS` or `Android`
+  when only one app is affected, `a11y` for accessibility. Website issues stay
+  in Hissi-Web.
 - Plain Markdown, English, as compact as possible without omitting information.

@@ -8,7 +8,8 @@ Update the row in the same change that alters a platform's behaviour.
 – not applicable
 
 - **iOS** column: taken as implemented — the requirements were written
-  alongside the iOS app; not re-verified against the code.
+  alongside the iOS app; not re-verified against the code, except FR10 and
+  FR14a.
 - **Android** column: derived from `Hissi-Android/docs/android-plan.md`,
   `CLAUDE.md` and spot checks in the code (2026-11-29).
 
@@ -27,12 +28,12 @@ Update the row in the same change that alters a platform's behaviour.
 | FR7 | ✓ | ✓ |
 | FR8 | ✓ | ✓ reason field on the detail screen |
 | FR9 | ✓ | ✓ "Geprüft"/"Datenstand", `STALE_AFTER_DAYS = 14` |
-| FR10 | ✓ | ◐ previous values kept, failure announced (`refresh_failed`); no per-elevator "not refreshed" mark found |
+| FR10 | ◐ previous values kept, failure shown and announced once for the list; no per-elevator mark | ◐ same |
 | FR11 | ✓ | ✓ bundled seed; stored favorites as cache |
 | FR12 | ✓ Apple Maps, Look Around preview | ✓ `geo:` intent, Street View preview |
 | FR13 | ✓ complications, lock screen widgets, StandBy, Smart Stack | ✓ small widget tile (icon, count, word); no watch or lock screen surface exists |
 | FR14 | ✓ | ✓ small tile shows no time |
-| FR14a | ○ a failed refresh falls back to the cache without an age limit; planned: rule in `Shared/ElevatorSummary.swift`, pre-scheduled timeline entry | ○ same gap; planned: rule in `:core`, flips on the next widget render only (Glance has no scheduled entries) |
+| FR14a | ✓ `StatusExpiry`; both timeline providers schedule an entry at the expiry, so widgets, Lock Screen and complications flip without a reload. Rows in the larger widgets expire with the verdict | ◐ `StatusExpiry` in the favorites widget, all sizes; flips on the next render only (Glance has no scheduled entries) |
 | FR17 | ✓ | ✓ two-phase search with stale-snapshot banner; seed preview on first launch |
 | FR18 | ✓ | ✓ `WelcomeGate`, onboarding sheets |
 | FR19 | ✓ | ✓ |

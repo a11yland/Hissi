@@ -24,11 +24,11 @@ parts; on a conflict, fix the repo file.
 
 | Rule | Detail | Req. |
 |---|---|---|
-| Status is never colour alone | Every status has its own shape (circle with check, square with question mark, cross) plus a word. The same on every surface and platform | Q2, FR7 |
+| Status is never colour alone | Every status has its own shape plus a word, the same on every surface, app and the website: filled circle with check (working), cross (broken), filled square with question mark (unknown) | Q2, FR7 |
 | Unknown is never shown as working | Includes aggregate verdicts: no false all-clear | D3 |
 | Screen reader first | One element per row, card or widget unit, with a sentence that makes sense on its own, status spoken as words; network badges spelled out ("U-Bahn", not "U") | Q2 |
 | Contrast is tested, not eyeballed | Text colours 7:1 where they carry the tint, status text at least 4.5:1, status symbols at least 3:1 on every ground; guarded by a unit test in the apps | Q6 |
-| Target size | 44 pt / dp / CSS px is the goal for every control; 24 is the AA floor | Q6 |
+| Target size | At least 24 pt / dp / CSS px (AA floor); the goal for every control is 44 (2.5.5, AAA). A control below 44 is a known barrier | Q6 |
 | No gesture-only action | Drag, swipe, long press and pull each have a single-tap or accessibility-action alternative | — |
 | Status changes are announced | Errors, pending refresh and results that appear without focus moving go through a live region or announcement; routine polls speak only on a real change | — |
 | Text scales | System text styles, no fixed heights on text that can grow; checked at the largest setting | — |
@@ -41,10 +41,13 @@ step across the three repos.
 
 ## Reporting and tracking
 
-- One tracker for all three products:
-  [a11yland/Hissi-Web issues](https://github.com/a11yland/Hissi-Web/issues).
-- Every accessibility issue carries the `a11y` label, plus `iOS` or `Android`
-  for the apps. Maintainers add labels a reporter cannot set.
+- App issues, accessibility or not, live in one tracker:
+  [a11yland/Hissi issues](https://github.com/a11yland/Hissi/issues). An issue that affects only one app carries
+  the `iOS` or `Android` label; without either it concerns both. The app
+  repos' own trackers are not used.
+- Website issues live in [a11yland/Hissi-Web issues](https://github.com/a11yland/Hissi-Web/issues).
+- Every accessibility issue carries the `a11y` label. Maintainers add labels a
+  reporter cannot set.
 - Without a GitHub account: the e-mail address on
   [hissi.app/support](https://hissi.app/support/) (English:
   [hissi.app/en/support](https://hissi.app/en/support/)); a maintainer files
