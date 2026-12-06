@@ -13,7 +13,7 @@ specific to them and reference this repo by requirement ID.
 | [contracts/seed-catalog.md](contracts/seed-catalog.md) | format and rules of the bundled catalog, shared by both apps |
 | [contracts/favorites-export.md](contracts/favorites-export.md) | the favorites export file format |
 | [policies/accessibility.md](policies/accessibility.md) | accessibility target, shared rules, reporting, ownership |
-| [policies/releases.md](policies/releases.md) | versioning across both apps, release planning with milestones |
+| [policies/releases.md](policies/releases.md) | versioning across both apps, release planning in the Hissi Releases project |
 
 Not here: the privacy policy (Hissi-Web `src/content/legal/`, published at
 [hissi.app/datenschutz](https://hissi.app/datenschutz/)) and everything
