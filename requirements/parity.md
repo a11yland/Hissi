@@ -41,7 +41,7 @@ A gap with an open issue links to it; one without is deferred or has none yet.
 | FR19 | ✓ | ✓ |
 | FR19a | ✓ | ◐ `PinnedAction` above the search field instead of the toolbar, with and without favorites ([#21]) |
 | FR19b | ✓ | ○ Wear OS undecided ([#13]) |
-| FR19c | ◐ `NearbyWidget` lists only stations with a broken or unknown lift (small: the nearest such), otherwise one all-clear line ([#22]) | ◐ same ([#22]) |
+| FR19c | ◐ `NearbyWidget` lists only stations with a broken or unknown lift (small: the nearest such), otherwise one all-clear line ([#22]) | ✓ Glance `NearbyWidget`: the nearest station when small, the nearest three when wide, eight when tall, by distance only; reuses the app's location permission and says so without it |
 | FR20 | ✓ App Shortcuts (Shortcuts app, Spotlight, Siri) | ◐ static launcher shortcuts open nearby/favorites, they report nothing; Assistant App Actions deferred ("effectively dead", `android-plan.md`) |
 | FR21a | ◐ local, inside a user-started live status (FR21); after a failed refresh (FR10) a standing disruption alerts again (broken → unknown → broken) ([#19]) | ✓ local notifications from standing opt-in alerts: WorkManager every 30 min, one channel; a failed refresh keeps the baseline, so a standing disruption is not announced again |
 
