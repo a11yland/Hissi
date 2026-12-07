@@ -10,8 +10,8 @@ Update the row in the same change that alters a platform's behaviour.
 Both columns were checked row by row against the code on each app's `main`
 (2026-12-05), by reading it: what only shows on a device (StandBy, Smart
 Stack, iCloud and backup restore, screen reader behaviour, background budgets,
-rendered target sizes) is not verified. FR14a was checked on the
-status-expiry branches of both apps ([#25]).
+rendered target sizes) is not verified. FR14a was checked on the iOS
+status-expiry branch ([#25]) and on Android's `main`, where it has landed.
 
 A gap with an open issue links to it; one without is deferred or has none yet.
 
@@ -30,12 +30,12 @@ A gap with an open issue links to it; one without is deferred or has none yet.
 | FR7 | ✓ | ✓ |
 | FR8 | ✓ | ✓ reason field on the detail screen |
 | FR9 | ✓ | ✓ "Geprüft"/"Datenstand", `STALE_AFTER_DAYS = 14` |
-| FR10 | ◐ a failed request is answered from the bundled seed: every favorite the seed knows turns unknown with a fresh check time, and no failure is shown. Only elevators neither the response nor the seed answers keep their values, with the failure shown and announced once for the list; no per-elevator mark ([#19]) | ◐ same (`CatalogCache`) ([#19]) |
-| FR11 | ◐ offline search from the seed; status surfaces show the cache only until a refresh fails, then unknown (FR10); watch complications have no seed and keep the cache ([#19]) | ◐ offline search from the seed; a failed refresh turns the stored favorites unknown (FR10), the widget keeps the cache only when the refresh throws ([#19]) |
+| FR10 | ◐ a failed request is answered from the bundled seed: every favorite the seed knows turns unknown with a fresh check time, and no failure is shown. Only elevators neither the response nor the seed answers keep their values, with the failure shown and announced once for the list; no per-elevator mark ([#19]) | ◐ a failed request keeps every favorite's values and check time; a card above the list says how many were not refreshed and how old their status is, announced when it appears and after a manual refresh; no per-elevator mark ([#19]) |
+| FR11 | ◐ offline search from the seed; status surfaces show the cache only until a refresh fails, then unknown (FR10); watch complications have no seed and keep the cache ([#19]) | ✓ offline search from the seed; favorites, their widget and the alert baseline keep the cached state when a refresh fails; nearby rows, which show no check time, turn unknown |
 | FR12 | ✓ Apple Maps, Look Around preview | ✓ `geo:` intent, Street View preview |
 | FR13 | ✓ complications, lock screen widgets, StandBy, Smart Stack | ✓ small widget tile (icon, count, word); no watch or lock screen surface exists |
 | FR14 | ✓ | ✓ small tile shows no time |
-| FR14a | ✓ `StatusExpiry`; both timeline providers schedule an entry at the expiry, so widgets, Lock Screen and complications flip without a reload. Rows in the larger widgets expire with the verdict | ◐ `StatusExpiry` in the favorites widget, all sizes; flips on the next render only (Glance has no scheduled entries) |
+| FR14a | ✓ `StatusExpiry`; both timeline providers schedule an entry at the expiry, so widgets, Lock Screen and complications flip without a reload. Rows in the larger widgets expire with the verdict | ◐ `StatusExpiry` in the favorites widget, all sizes; flips on the next render only (Glance has no scheduled entries), so not at all while the app is force-stopped |
 | FR17 | ✓ | ✓ two-phase search with stale-snapshot banner; seed preview on first launch |
 | FR18 | ✓ | ✓ `WelcomeGate`, onboarding sheets |
 | FR19 | ✓ | ✓ |
@@ -43,7 +43,7 @@ A gap with an open issue links to it; one without is deferred or has none yet.
 | FR19b | ✓ | ○ Wear OS undecided ([#13]) |
 | FR19c | ◐ `NearbyWidget` lists only stations with a broken or unknown lift (small: the nearest such), otherwise one all-clear line ([#22]) | ◐ same ([#22]) |
 | FR20 | ✓ App Shortcuts (Shortcuts app, Spotlight, Siri) | ◐ static launcher shortcuts open nearby/favorites, they report nothing; Assistant App Actions deferred ("effectively dead", `android-plan.md`) |
-| FR21a | ◐ local, inside a user-started live status (FR21); after a failed refresh (FR10) a standing disruption alerts again (broken → unknown → broken) ([#19]) | ◐ local notifications from standing opt-in alerts: WorkManager every 30 min, one channel; after a failed refresh (FR10) the baseline is unknown, so a standing disruption is announced again ([#19]) |
+| FR21a | ◐ local, inside a user-started live status (FR21); after a failed refresh (FR10) a standing disruption alerts again (broken → unknown → broken) ([#19]) | ✓ local notifications from standing opt-in alerts: WorkManager every 30 min, one channel; a failed refresh keeps the baseline, so a standing disruption is not announced again |
 
 ## Platform-specific
 
