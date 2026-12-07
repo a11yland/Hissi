@@ -64,7 +64,7 @@ A gap with an open issue links to it; one without is deferred or has none yet.
 | Q2 | ✓ VoiceOver | ✓ TalkBack; see the repo's `ACCESSIBILITY.md` for known barriers |
 | Q3 | ✓ | ✓ no account, no tracking, no server of ours; Auto Backup is not switched off (FR4a) |
 | Q4 | ✓ | ✓ same client logic in `:core` |
-| Q5 | ✓ | ✓ WorkManager; OEM battery killers are the main reliability risk |
+| Q5 | ✓ | ✓ WorkManager; OEM battery killers are the main reliability risk: the alerts section hints at the battery exemption and, on vendors with their own autostart manager, at a guide on hissi.app (steps unverified on devices) |
 | Q6 | ◐ contrast guarded by `PaletteTests`; a few controls stay below 44 pt (known barriers in the repo's `ACCESSIBILITY.md`; [#7]) | ◐ contrast guarded by `PaletteTest`, the tint on its tonal fill only at 6.5:1; targets 48 dp or 44 dp on the listed controls, 24 dp floor elsewhere |
 
 Data requirements (D1–D4) hold for both apps: same source, same seed (generated
