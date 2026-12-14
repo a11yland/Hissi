@@ -49,14 +49,14 @@ verdict.
 disruption text, the data source, the operator, how fresh the information is,
 and the station location for planning a detour.
 
+**UC5 — Degraded conditions.** With no network or failing sources, the app
+still searches (bundled catalog) and shows the last known status from cache —
+clearly marked as possibly outdated, never silently fabricated.
+
 **UC6 — Find a working elevator nearby, on the go.** Standing somewhere in
 the city: which stations within walking distance have elevators, and do they
 work? Answered from the search's nearby block, from the wrist, and from a home
 screen widget — with the phone or the watch alone.
-
-**UC5 — Degraded conditions.** With no network or failing sources, the app
-still searches (bundled catalog) and shows the last known status from cache —
-clearly marked as possibly outdated, never silently fabricated.
 
 ## Functional requirements
 
@@ -66,8 +66,8 @@ clearly marked as possibly outdated, never silently fabricated.
 | FR2 | Group results region → station → network; split S+U stations per elevator; shared entrance elevators form their own group | UC1 |
 | FR3 | Show live status in search results and pre-favorite detail, not only for favorites | UC1 |
 | FR4 | Favorites are created and managed only in the phone app; glanceable surfaces mirror them read-only | UC2, UC3 |
-| FR4a | Favorites survive deleting and reinstalling the app and follow the user to their other devices through the storage the OS provides under the user's own platform account (e.g. iCloud) — no Hissi account, and without that account everything keeps working locally. A change on one device reaches the others, removals included. A successor app from the same developer under another name takes the favorites over on its first launch | UC2 |
-| FR4b | The favorites can be exported as a file through the system share sheet — a backup the user holds, and the way to a successor app that shares no platform storage with this one. Versioned format, statuses left out. Export-only: Hissi itself imports no file (FR4) | UC2 |
+| FR4a | Favorites survive a reinstall and follow the user to their other devices, removals included, via the OS storage of the user's own platform account (e.g. iCloud). No Hissi account; without a platform account everything works locally. A successor app from the same developer under another name takes the favorites over on first launch | UC2 |
+| FR4b | Favorites can be exported as a file through the system share sheet: a backup the user holds, and the way to a successor app that shares no platform storage. Versioned format, no statuses. Export-only: Hissi imports no file (FR4) | UC2 |
 | FR5 | Refresh all favorites together: automatically every 30 min, on app open/foreground, manually on demand, and in the background so glanceable surfaces stay fresh between sessions | UC2, UC3 |
 | FR6 | Favorite changes reach glanceable surfaces immediately | UC2, UC3 |
 | FR7 | Per elevator, distinguish three states: working / broken / unknown | all |
@@ -77,16 +77,16 @@ clearly marked as possibly outdated, never silently fabricated.
 | FR11 | Search works offline from a bundled catalog (status unknown); status surfaces fall back to the last cached state | UC5 |
 | FR12 | Show station location on a tappable map that hands off to the platform's maps app | UC1, UC4 |
 | FR13 | The smallest glanceable surfaces (complications, lock screen, small widget) answer "is my route okay?" with one aggregate verdict across all favorites (all working / n broken / unknown); per-elevator detail lives in the app | UC3 |
-| FR14 | Those surfaces show the aggregate status only (OK / broken count / unknown) — no data-age display; freshness comes from the refresh cadence (FR5) | UC3 |
-| FR14a | A verdict on those surfaces expires: once the last successful check is older than four refresh intervals (2 h, FR5), they show "unknown" instead of the last verdict — no time is displayed (FR14), and an old all-clear is never presented as current (D3). Each elevator expires by its own check, and its reason and "since" go with the status; where a widget lists elevators, the rows expire with the verdict. Where the platform allows it the surface flips on its own, without needing a refresh to run | UC3, UC5 |
-| FR17 | Search answers instantly from the newest locally available data and updates to live status once the refresh lands — the pending refresh is visibly signaled so shown statuses never look final while an update is under way; on the very first launch the bundled catalog previews names (status unknown) until live data arrives; previewed elevators can be favorited and bridge to their live records on the next refresh | UC1, UC5 |
+| FR14 | Those surfaces show no data age; freshness comes from the refresh cadence (FR5) | UC3 |
+| FR14a | A verdict on those surfaces expires: once the last successful check is older than four refresh intervals (2 h, FR5), they show "unknown", so an old all-clear never passes as current (D3). Each elevator expires by its own check, taking its reason and "since" along; listed rows expire with the verdict. Where the platform allows it, the surface flips without waiting for a refresh | UC3, UC5 |
+| FR17 | Search answers instantly from the newest local data and switches to live status once the refresh lands; a pending refresh is visibly signaled, so shown statuses never look final. On the very first launch the bundled catalog previews names (status unknown); previewed elevators can be favorited and bridge to their live records on the next refresh | UC1, UC5 |
 | FR18 | First launch shows a one-time welcome introducing search, favorites and glanceable surfaces; releases with curated notes show a one-time "What's New" sheet — releases without stay silent | UC1–UC3 |
-| FR19 | With the user's explicit opt-in (contextual button, foreground-only location permission), the app suggests stations **within walking distance** (1 km) with their lift status; the radius is named in the UI, and "nothing within reach" is said as such instead of listing a station a car ride away; the location is used on-device only and never stored or transmitted (see Q3) | UC1, UC6 |
+| FR19 | With the user's explicit opt-in (contextual button, foreground-only location permission), the app suggests stations **within walking distance** (1 km) with their elevator status. The radius is named in the UI, and "nothing within reach" is said as such instead of listing a station a car ride away. The location is used on-device only, never stored or transmitted (Q3) | UC1, UC6 |
 | FR19a | The nearby entry point is always reachable in the phone app — an action in the toolbar of the favorites screen, with and without favorites — and opens the location fix together with the search | UC6 |
 | FR19b | The watch answers nearby on its own (own location, own catalog) so it works without the phone in reach: a nearby screen above the favorites list, and a dedicated "In der Nähe" complication that opens it from the face; tapping a station shows its elevators | UC6 |
-| FR19c | A home screen widget shows the nearby stations and their status (nearest only / list), reusing the catalog the app built — the widget never builds one itself; without location extended to the widget it says so | UC6 |
+| FR19c | A home screen widget shows the nearby stations and their status (nearest only / list). It reuses the catalog the app built, never builds one itself, and says so when location is not extended to it | UC6 |
 | FR20 | The app answers "is my route okay?" without being opened: ready-made entries in the platform's shortcut, search and voice mechanisms report the aggregate verdict and any single favorite, and are available without the user configuring anything | UC2, UC3 |
-| FR21a | The app **alerts** when a monitored elevator breaks down or works again — the app's only active warning, so it fires on real changes only, never re-announcing a standing disruption. Delivered through the platform's local notification mechanisms only (on iOS among others Live Activities), never server push; monitoring is opt-in and its shape is platform-specific (see `parity.md`) | UC2, UC4 |
+| FR21a | The app **alerts** when a monitored elevator breaks down or works again. It is the app's only active warning, so it fires on real changes only and never re-announces a standing disruption. Local notification mechanisms only, never server push; monitoring is opt-in and its shape is platform-specific ([`parity.md`](parity.md)) | UC2, UC4 |
 
 ## Platform-specific requirements
 
@@ -96,9 +96,9 @@ space as above.
 | # | Platform | Requirement | UC |
 |---|----------|-------------|----|
 | FR15 | watchOS | Complications are available in all four watch face families (circular, rectangular, inline, corner) so the info fits any face layout, and in the watch Smart Stack | UC3 |
-| FR15a | iOS | The same aggregate verdict is available on the iPhone lock screen (circular, rectangular, inline) — the surface the user sees without unlocking, i.e. on the platform | UC3 |
+| FR15a | iOS | The same aggregate verdict is available on the iPhone lock screen (circular, rectangular, inline), the surface the user sees without unlocking | UC3 |
 | FR15b | iOS, watchOS | Glanceable surfaces rank themselves inside a stack by how bad the news is: a broken elevator surfaces on its own, an all-clear never displaces what the user put there | UC3 |
-| FR16 | iOS, watchOS | Complications identify the app by its logo, not its name: the rectangular and inline families carry the logo next to the status, the nearby complication shows the logo alone in the small families; the status complication's circular and corner families reserve their space for the status (shape, word, colour gauge) — placement on the face is the identity there. VoiceOver never says "Hissi" (the system doesn't either); the sentence names the subject instead: "2 Lifte außer Betrieb", "Alle Lifte in Betrieb", "Lifte in der Nähe" | UC3 |
+| FR16 | iOS, watchOS | Complications identify the app by its logo, not its name. Rectangular and inline: logo next to the status. Nearby complication, small families: logo alone. Status complication, circular and corner: status only (shape, word, color gauge); the placement on the face identifies it. VoiceOver never says "Hissi" (the system doesn't either) but names the subject: "2 Lifte außer Betrieb", "Alle Lifte in Betrieb", "Lifte in der Nähe" | UC3 |
 | FR16a | iOS, watchOS | Without favorites the status complication shows the logo alone (circular, corner) or the logo next to "Keine Favoriten" (rectangular, inline); VoiceOver reads "Keine Lift-Favoriten". Complications require a paired iPhone with at least one favorite | UC3 |
 | FR20a | iOS | The single-elevator shortcut hands the checked elevator on as a value; where the system supports it, it travels into other apps as a *place* (station name + coordinates) — e.g. into directions when the elevator is broken. Export-only: nothing imports elevators or favorites (FR4), and without coordinates no place is offered rather than a wrong one (D3's spirit) | UC2, UC4 |
 | FR21 | iOS | On request the user starts a **live status** for a trip: a Live Activity shows the aggregate verdict plus the most urgent favorites on the Lock Screen and in the Dynamic Island. It is started by the user, ends on its own (fixed duration, or as soon as nothing is broken any more) and can be stopped from the activity itself | UC2, UC3 |
@@ -109,10 +109,10 @@ space as above.
 
 | # | Requirement |
 |---|-------------|
-| D1 | Single status source: transit.accessibility.cloud aggregates the operator feeds (incl. DB FaSta, BVG) itself. The former client-side multi-source merge (FaSta override, brokenlifts.org scraping) existed only to compensate the old API's gaps and is retired |
-| D2 | transit.accessibility.cloud is the only data source, for the bundled seed too. Elevators the platform hasn't linked to a station are placed at the nearest rail station by the seed generator (public GTFS); elevators it can't place stay out and coverage gaps are reported upstream — upstream's to fix, not the app's to patch |
+| D1 | Single status source: transit.accessibility.cloud, which aggregates the operator feeds (incl. DB FaSta, BVG) itself; the apps merge no other source |
+| D2 | The bundled seed takes its elevators from the same source. The seed generator places elevators the platform hasn't linked to a station at the nearest rail station (public GTFS); elevators it can't place stay out, and coverage gaps are reported upstream rather than patched in the app |
 | D3 | "Unknown" beats a wrong answer: a source with dead status data must surface as status-unknown, never as a false "working" |
-| D4 | Coverage is Berlin + Brandenburg (all networks) plus the Deutsche Bahn elevators everywhere else in Germany — whatever transit.accessibility.cloud serves (widened from Berlin/Brandenburg only on 2026-11-21). The seed covers BVG, VBB and DB nationwide; further regional transit associations are under evaluation |
+| D4 | Coverage is Berlin + Brandenburg (all networks) plus the Deutsche Bahn elevators everywhere else in Germany — whatever transit.accessibility.cloud serves (widened from Berlin/Brandenburg only on 2026-11-21). The seed covers BVG, VBB and DB nationwide |
 
 ## Quality requirements
 
@@ -123,7 +123,7 @@ space as above.
 | Q3 | No accounts, no tracking; favorites stay on the user's devices and in their own platform account (FR4a), never on a server of ours |
 | Q4 | Be a polite API citizen: bounded request volume (shared refresh cadence, one targeted request per favorites refresh, cached and disk-persisted search catalog, `select[]`-trimmed responses) |
 | Q5 | Background refresh fits the platform's background and battery budgets so glanceable surfaces stay useful without draining battery |
-| Q6 | Touch targets meet 44 pt/dp (WCAG 2.2 SC 2.5.5, AAA); every colour that carries text — the tint (buttons, links) on each ground it appears on, the white letter on the network badges — meets AAA contrast (SC 1.4.6, 7:1), guarded by a unit test; the status colours stay at AA for now |
+| Q6 | Touch targets meet 44 pt/dp (WCAG 2.2 SC 2.5.5, AAA); every color that carries text — the tint (buttons, links) on each ground it appears on, the white letter on the network badges — meets AAA contrast (SC 1.4.6, 7:1), guarded by a unit test; the status colors stay at AA for now |
 
 ## Out of scope
 
@@ -131,9 +131,8 @@ space as above.
   transit/maps apps
 - A push server, on every platform: no backend, no push tokens, no accounts
   (Q3). Alerts are local (FR21a) and status updates only as frequent as the
-  app's own refreshes; on iOS this also
-  means the live status (FR21) cannot start itself when a disruption appears
-  (FR21b)
+  app's own refreshes; on iOS the live status (FR21) therefore cannot start
+  itself when a disruption appears (FR21b)
 - Reporting defects to operators
 - Escalators (elevator category only)
 - Coverage beyond D4 (further regional transit associations are under

@@ -10,7 +10,7 @@ the same format.
 |---|---|
 | File name | `Hissi-Favoriten-<YYYY-MM-DD>.json` (dated, so repeated exports do not overwrite each other) |
 | Encoding | JSON, pretty-printed, sorted keys, slashes unescaped, dates ISO 8601 |
-| Identifier | `format: "com.a11yland.liftboy.favorites"` |
+| Identifier | `format: "com.a11yland.liftboy.favorites"` (an earlier project name; readers match it exactly, so it stays) |
 | Version | `version: 1` |
 
 ## Structure

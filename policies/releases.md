@@ -27,4 +27,4 @@ build steps stay in each app repo.
   issue covers more (the other app, further steps).
 - New issues of this repo join the project on their own; pull requests of the
   app repos and website issues are added by hand.
-- A release is done once both apps carry the tag.
+- A major or minor release is done once both apps carry its tag.

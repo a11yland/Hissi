@@ -24,10 +24,10 @@ parts; on a conflict, fix the repo file.
 
 | Rule | Detail | Req. |
 |---|---|---|
-| Status is never colour alone | Every status has its own shape plus a word, the same on every surface, app and the website: filled circle with check (working), cross (broken), filled square with question mark (unknown) | Q2, FR7 |
+| Status is never color alone | Every status has its own shape plus a word, the same on every surface, app and the website: filled circle with check (working), cross (broken), filled square with question mark (unknown) | Q2, FR7 |
 | Unknown is never shown as working | Includes aggregate verdicts: no false all-clear | D3 |
 | Screen reader first | One element per row, card or widget unit, with a sentence that makes sense on its own, status spoken as words; network badges spelled out ("U-Bahn", not "U") | Q2 |
-| Contrast is tested, not eyeballed | Text colours 7:1 where they carry the tint, status text at least 4.5:1, status symbols at least 3:1 on every ground; guarded by a unit test in the apps | Q6 |
+| Contrast is tested, not eyeballed | Text colors 7:1 where they carry the tint, status text at least 4.5:1, status symbols at least 3:1 on every ground; guarded by a unit test in the apps | Q6 |
 | Target size | At least 24 pt / dp / CSS px (AA floor); the goal for every control is 44 (2.5.5, AAA). A control below 44 is a known barrier | Q6 |
 | No gesture-only action | Drag, swipe, long press and pull each have a single-tap or accessibility-action alternative | — |
 | Status changes are announced | Errors, pending refresh and results that appear without focus moving go through a live region or announcement; routine polls speak only on a real change | — |

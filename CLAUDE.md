@@ -10,7 +10,7 @@ for the index). No build, no tests.
 - Requirement IDs are stable: add new ones, never renumber or reuse.
 - Requirements are worded platform-neutrally; the platform's shape and status
   go into `requirements/parity.md`. Update its row whenever a platform's
-  behaviour changes.
+  behavior changes.
 - A requirement change here usually needs a follow-up in both app repos; name
   the affected IDs in the commit message.
 - `contracts/` and `architecture/` describe what the code does: derive them

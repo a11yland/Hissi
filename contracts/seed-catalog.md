@@ -2,8 +2,8 @@
 
 The bundled snapshot of the elevator catalog (D2, FR11). It carries the search
 offline and on first launch, and backfills what the live `depth=0` fetch does
-not serve: the station of elevators upstream has not linked to a stop place,
-source and operator names, region, transport modes, coordinates.
+not serve: source and operator names, region, transport modes, coordinates,
+and the station of elevators that upstream has not linked to a stop place.
 
 | | |
 |---|---|
