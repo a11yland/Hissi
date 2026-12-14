@@ -29,7 +29,7 @@ yet tracked.
 | FR7 | ✓ | ✓ |
 | FR8 | ✓ | ✓ reason on the detail screen |
 | FR9 | ✓ | ✓ "Geprüft" and "Datenstand", warning after 14 days |
-| FR10 | ◐ every favorite keeps its status and check time. A notice under the headline says how many were not updated and how old their status is; it is announced when it appears and after a manual refresh. No mark per elevator | ◐ every favorite keeps its status and check time. A card above the list says how many were not updated and how old their status is; it is announced when it appears and after a manual refresh. No mark per elevator |
+| FR10 | ◐ every favorite keeps its status and check time. A notice under the headline says how many were not updated and how old their status is; it is announced when it appears and after a manual refresh. No mark per elevator ([#31]) | ◐ every favorite keeps its status and check time. A card above the list says how many were not updated and how old their status is; it is announced when it appears and after a manual refresh. No mark per elevator ([#31]) |
 | FR11 | ✓ offline search from the shipped station list. After a failed update, favorites, widgets and complications keep the saved status; nearby rows (which show no check time) turn unknown | ✓ offline search from the shipped station list. After a failed update, favorites, their widget and alerts keep the saved status; nearby rows (which show no check time) turn unknown |
 | FR12 | ✓ Apple Maps, Look Around preview | ✓ opens the maps app, Street View preview |
 | FR13 | ✓ complications, lock screen widgets, StandBy, Smart Stack | ✓ small widget (icon, count, word); there is no watch or lock screen view |
@@ -88,3 +88,4 @@ station list (built in Hissi-iOS, copied to Hissi-Android for each release).
 [#23]: https://github.com/a11yland/Hissi/issues/23
 [#25]: https://github.com/a11yland/Hissi/issues/25
 [#29]: https://github.com/a11yland/Hissi/issues/29
+[#31]: https://github.com/a11yland/Hissi/issues/31
