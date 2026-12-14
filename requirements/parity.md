@@ -29,8 +29,8 @@ yet tracked.
 | FR7 | ✓ | ✓ |
 | FR8 | ✓ | ✓ reason on the detail screen |
 | FR9 | ✓ | ✓ "Geprüft" and "Datenstand", warning after 14 days |
-| FR10 | ◐ the shipped station list answers a failed update: favorites it knows turn unknown with a fresh check time, and no failure is shown. Only the other favorites keep their status, with one failure notice for the list (shown and announced). No mark per elevator ([#19]) | ◐ every favorite keeps its status and check time. A card above the list says how many were not updated and how old their status is; it is announced when it appears and after a manual refresh. No mark per elevator ([#19]) |
-| FR11 | ◐ offline search from the shipped station list. Status views show the saved status until an update fails, then unknown (FR10); watch complications have no shipped list and keep the saved status ([#19]) | ✓ offline search from the shipped station list. After a failed update, favorites, their widget and alerts keep the saved status; nearby rows (which show no check time) turn unknown |
+| FR10 | ◐ every favorite keeps its status and check time. A notice under the headline says how many were not updated and how old their status is; it is announced when it appears and after a manual refresh. No mark per elevator | ◐ every favorite keeps its status and check time. A card above the list says how many were not updated and how old their status is; it is announced when it appears and after a manual refresh. No mark per elevator |
+| FR11 | ✓ offline search from the shipped station list. After a failed update, favorites, widgets and complications keep the saved status; nearby rows (which show no check time) turn unknown | ✓ offline search from the shipped station list. After a failed update, favorites, their widget and alerts keep the saved status; nearby rows (which show no check time) turn unknown |
 | FR12 | ✓ Apple Maps, Look Around preview | ✓ opens the maps app, Street View preview |
 | FR13 | ✓ complications, lock screen widgets, StandBy, Smart Stack | ✓ small widget (icon, count, word); there is no watch or lock screen view |
 | FR14 | ✓ | ✓ the small widget shows no time |
@@ -43,7 +43,7 @@ yet tracked.
 | FR19b | ✓ | ○ Wear OS not decided ([#13]) |
 | FR19c | ◐ the nearby widget lists only stations with a broken or unknown elevator (small: the nearest such station); otherwise it shows one "all working" line ([#22]); no expiry ([#29]) | ◐ the nearest station when small, the nearest three when wide, eight when tall, sorted by distance only. Uses the app's location permission and says so when it is missing; no expiry ([#29]) |
 | FR20 | ✓ Shortcuts app, Spotlight, Siri | ◐ launcher shortcuts open nearby or favorites but report no status. Google Assistant actions postponed ("effectively dead", [`android-plan.md`][android-plan]) |
-| FR21a | ◐ only inside a live status the user started (FR21). After a failed update (FR10), a known disruption alerts again (broken → unknown → broken) ([#19]) | ✓ alerts the user turns on and that keep running, checked every 30 min, one notification channel. A failed update keeps the last known state, so nothing is repeated |
+| FR21a | ◐ only inside a live status the user started (FR21). A failed update keeps the last known state, so nothing is repeated | ✓ alerts the user turns on and that keep running, checked every 30 min, one notification channel. A failed update keeps the last known state, so nothing is repeated |
 
 ## Platform-specific
 
@@ -82,7 +82,6 @@ station list (built in Hissi-iOS, copied to Hissi-Android for each release).
 [#3]: https://github.com/a11yland/Hissi/issues/3
 [#7]: https://github.com/a11yland/Hissi/issues/7
 [#13]: https://github.com/a11yland/Hissi/issues/13
-[#19]: https://github.com/a11yland/Hissi/issues/19
 [#20]: https://github.com/a11yland/Hissi/issues/20
 [#21]: https://github.com/a11yland/Hissi/issues/21
 [#22]: https://github.com/a11yland/Hissi/issues/22
