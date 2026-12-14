@@ -1,19 +1,18 @@
 # Hissi
 
-Cross-platform source of truth for Hissi: business requirements, architectural
-goals and platform-independent tech docs. Platform repos document only what is
-specific to them and reference this repo by requirement ID.
+The shared source of truth for all Hissi apps: what the apps must do, how they
+are built, and the rules they share. The app repos describe only what is
+specific to them and refer to this repo by requirement ID.
 
 | Doc | What it covers |
 |---|---|
-| [requirements/business-requirements.md](requirements/business-requirements.md) | users, use cases, platform-neutral FR/D/Q requirements, platform-specific requirements, out of scope |
-| [requirements/parity.md](requirements/parity.md) | per requirement: status and shape on iOS and Android, deliberate divergences |
-| [architecture/architecture.md](architecture/architecture.md) | architectural goals, shared core, fetch paths, search, timestamps, verdict, status expiry, refresh, alert rules |
+| [requirements/business-requirements.md](requirements/business-requirements.md) | users, use cases, requirements for all platforms and per platform, out of scope |
+| [requirements/parity.md](requirements/parity.md) | per requirement: what iOS and Android have built, deliberate differences |
+| [architecture/architecture.md](architecture/architecture.md) | goals, shared code, data requests, search, timestamps, overall status, status expiry, updates, alert rules |
 | [contracts/transit-api.md](contracts/transit-api.md) | how the apps call transit.accessibility.cloud: requests, fields, status vocabulary, fixtures |
-| [contracts/seed-catalog.md](contracts/seed-catalog.md) | format and rules of the bundled catalog, shared by both apps |
-| [contracts/favorites-export.md](contracts/favorites-export.md) | the favorites export file format |
-| [policies/accessibility.md](policies/accessibility.md) | accessibility target, shared rules, reporting, ownership |
-| [policies/releases.md](policies/releases.md) | versioning across both apps, release planning in the Hissi Releases project |
+| [contracts/seed-catalog.md](contracts/seed-catalog.md) | format and rules of the station list shipped with both apps |
+| [policies/accessibility.md](policies/accessibility.md) | accessibility goal, shared rules, reporting, responsibility |
+| [policies/releases.md](policies/releases.md) | version numbers of both apps, release planning in the Hissi Releases project |
 
 Not here: the privacy policy (Hissi-Web `src/content/legal/`, published at
 [hissi.app/datenschutz](https://hissi.app/datenschutz/)) and everything
@@ -30,5 +29,5 @@ Issues of both apps are tracked in
 `iOS` or `Android` when only one app is affected, `a11y` for accessibility.
 Website issues stay in Hissi-Web.
 
-Requirement IDs (`UC…`, `FR…`, `D…`, `Q…`) are stable: never renumber or reuse
-them, code comments and platform docs refer to them.
+Requirement IDs (`UC…`, `FR…`, `D…`, `Q…`) never change: don't renumber or
+reuse them, because code comments and app docs refer to them.

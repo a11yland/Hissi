@@ -1,8 +1,8 @@
 # Architecture
 
-Platform-independent architecture of the Hissi apps: goals, the shared core and
+How the Hissi apps are built, on every platform: goals, the shared core and
 its rules. The *why* is in
-[`business-requirements.md`](../requirements/business-requirements.md); wire
+[`business-requirements.md`](../requirements/business-requirements.md), data
 formats are in [`contracts/`](../contracts). Platform specifics (targets,
 widgets, background work, distribution) stay in
 [Hissi-iOS `docs/architecture.md`](https://github.com/a11yland/Hissi-iOS/blob/main/docs/architecture.md)
@@ -13,12 +13,12 @@ and [Hissi-Android `docs/`](https://github.com/a11yland/Hissi-Android/tree/main/
 | Goal | Consequence | Req. |
 |---|---|---|
 | No backend | No server, push service or account of ours. Every client talks to the data source directly; alerts are local | Q3, FR21a |
-| One data source | transit.accessibility.cloud only, for live data and the bundled seed. Gaps are reported upstream, not patched client-side | D1, D2 |
-| Unknown beats wrong | Every reduction (join, merge, verdict) keeps "unknown" distinct and never produces a false "working" or a false all-clear | D3, FR7 |
-| Native per platform, one behavior | Each app is native (Swift/SwiftUI, Kotlin/Compose). The pure logic lives in a platform-free core — iOS `Shared/`, Android `:core`, hand-ported with the same type names — and both run their tests against the same JSON fixtures, so drift fails CI. Kotlin Multiplatform was rejected (see Hissi-Android [`docs/android-plan.md`](https://github.com/a11yland/Hissi-Android/blob/main/docs/android-plan.md)) | — |
-| One refresh path | App, widgets, watch, alerts and shortcuts refresh through the same code and fan the result out to every surface, so no surface shows older data than another | FR5, FR6 |
-| Polite API citizen | Bounded request volume: shared cadence, one targeted request per favorites refresh, cached and persisted catalog, trimmed responses | Q4 |
-| The phone app owns the favorites | Created and managed only there; every other surface is a read-only mirror | FR4 |
+| One data source | transit.accessibility.cloud only, for live data and the bundled seed. Gaps are reported to the provider, not patched in the app | D1, D2 |
+| Unknown beats wrong | Every step that combines data (join, merge, overall status) keeps "unknown" separate and never produces a false "working" or a false "all working" | D3, FR7 |
+| Native per platform, one behavior | Each app is native (Swift/SwiftUI, Kotlin/Compose). The logic without UI or platform code lives in a shared core: iOS `Shared/` and Android `:core`, ported by hand with the same type names. Both run their tests against the same JSON fixtures, so a difference between them fails CI. Kotlin Multiplatform was rejected (see Hissi-Android [`docs/android-plan.md`](https://github.com/a11yland/Hissi-Android/blob/main/docs/android-plan.md)) | — |
+| One update path | App, widgets, watch, alerts and shortcuts update through the same code and pass the result to every view, so no view shows older data than another | FR5, FR6 |
+| Low load on the data provider | Few requests: one shared update rhythm, one targeted request per favorites update, a catalog that is cached and saved to disk, responses limited to the needed fields (`select[]`) | Q4 |
+| The phone app owns the favorites | Created and managed only there; every other view only shows them | FR4 |
 
 ## Shared core
 
@@ -26,72 +26,75 @@ Same names on both platforms unless noted.
 
 | Type | Role |
 |---|---|
-| `AccessibilityCloudClient` | requests, lenient parsing, `join` of the three collections into `Equipment` (Android splits network and pagination into `TransitApi`) |
+| `AccessibilityCloudClient` | requests, tolerant parsing, `join` of the three collections into `Equipment` (Android splits network and pagination into `TransitApi`) |
 | `EquipmentCatalog`, `CatalogCache` | joined catalog: cache, persistence, seed overlay, name filter |
 | `SeedCatalog` | the bundled catalog ([contract](../contracts/seed-catalog.md)) |
 | `StatusMerge` | applies fresh records to stored favorites, id migration |
 | `MonitoredElevator` | a favorite with its last known status and both timestamps |
 | `ElevatorRefresher` (iOS) / `FavoritesRefresher` (Android) | the single favorites refresh |
 | `SearchGrouping`, `TransitRegion`, `TransitNetwork` | region → station → network grouping |
-| `NearbyStations` | on-device distance sort over the catalog |
-| `ElevatorSummary` | the aggregate verdict |
+| `NearbyStations` | sorts the catalog by distance, on the device; the nearby widget uses the catalog the app built and never builds one itself (FR19c) |
+| `ElevatorSummary` | the overall status |
 | `StatusExpiry` | presents a status without a recent successful check as unknown |
 | `FavoritesOrdering` | displayed order of the favorites |
 | `LiveStatus` (iOS) / `DisruptionAlert` (Android) | alert transition rules |
-| `RefreshInterval` | cadences |
+| `RefreshInterval` | update intervals |
 | `Palette`, `WCAGContrast` / `WcagContrast` | colors and their contrast tests |
 
 ## Data source
 
 [transit.accessibility.cloud](https://transit.accessibility.cloud) is a Payload
 CMS with three flat collections — Elevators, StatusSpans, StopPlaces — joined
-locally by id ([contract](../contracts/transit-api.md)). The platform ingests
-the operator feeds itself (incl. DB FaSta, about every 2 min).
+in the app by id ([contract](../contracts/transit-api.md)). The provider
+reads the operator feeds itself (incl. DB FaSta, about every 2 min).
 
-The join is pure: the elevator's own `operational_status` decides the status,
+The join has no side effects: the elevator's own `operational_status` decides the status,
 the current StatusSpan adds disruption text and the status-change date; unknown
 stays unknown. The disruption text (`stateExplanation`) is only carried while
-the elevator is not working — a reason on a working elevator would be stale by
-definition.
+the elevator is not working; on a working elevator a reason would always be
+out of date.
 
-## Two fetch paths
+## Two ways to request data
 
-**Favorites refresh — one targeted request.** `where[id][in]` over the favorite
-ids resolves status and current span inline: sub-second, no StatusSpans or
-StopPlaces fetch, no catalog build. A still-fresh catalog cache answers for
-free. On failure an elevator keeps its previous values and its id is reported
+**Favorites update — one targeted request.** `where[id][in]` with the favorite
+ids returns status and current span in one response, in under a second: no
+StatusSpans or StopPlaces request, no catalog build. If the catalog cache is
+still fresh, it answers without any request. On failure an elevator keeps its previous values and its id is reported
 back (FR10). Favorites carry the API's numeric ids; favorites created from a
-format-1 seed preview bridge to their live ids via the seed's `legacyIds`, and
-the favorite then adopts the live id.
+format-1 seed preview are mapped to their live ids via the seed's `legacyIds`,
+and the favorite then keeps the live id.
 
-**Catalog build — search only.** The three collections are fetched paginated
-(`depth=0`, `select[]` on the needed fields, `limit=1000`) and joined. A cold
-build is pure server time (about 20–30 s fixed cost per list request), so:
+**Catalog build — search only.** The three collections are requested page by
+page (`depth=0`, `select[]` on the needed fields, `limit=1000`) and joined.
+Without a cache, a build is mostly server time (about 20–30 s per list
+request, almost independent of size), so:
 
-- Speculative pagination: the remembered page count per collection sends all
-  expected pages alongside page 1, one round instead of two. Page 1's envelope
-  stays the source of truth; a stale guess costs a wasted or late request.
-- All-or-nothing: Elevators and StopPlaces are required, a lost page fails the
-  build and callers keep previous values. StatusSpans only enrich, are fetched
-  active-only (the full collection is history) and may fail.
-- `EquipmentCatalog` caches the joined catalog (10 min TTL, concurrent callers
-  share one in-flight build) and persists it to disk.
+- Pages requested in advance: the app remembers how many pages each
+  collection had and requests them all together with page 1, one round instead
+  of two. The page count in page 1's response still decides; a wrong guess
+  costs one wasted or one late request.
+- All or nothing: Elevators and StopPlaces are required. If one page is
+  missing, the build fails and callers keep their previous values. StatusSpans
+  only add detail, are requested for active spans only (the full collection is
+  history) and may fail.
+- `EquipmentCatalog` caches the joined catalog for 10 minutes and saves it to
+  disk. Callers at the same time share one running build.
 
 ## Search
 
-Local and two-phase (FR17): results render instantly from the catalog snapshot
-of any age — which kicks off the shared rebuild when stale — then re-render
-with live statuses once the fresh catalog lands. While that refresh is pending
-a "Status wird aktualisiert …" banner tops the list so possibly stale statuses
-never look final. On the very first launch (no snapshot yet) the bundled seed
-previews station names, fully favoritable: seed records carry their live ids,
-so such a favorite is live from the start (status unknown until the first
-refresh).
+Local, in two steps (FR17): results appear at once from the saved catalog,
+however old. If it is out of date, this starts the shared rebuild, and the
+results are shown again with live statuses once the new catalog arrives. Until
+then, a "Status wird aktualisiert …" banner above the list shows that
+statuses may still change. On the very first start (no saved catalog yet) the
+bundled seed shows station names, and the user can add them as favorites: seed
+records carry their live ids, so such a favorite is live from the start
+(status unknown until the first update).
 
-**Seed overlay.** The live fetch is overlaid with the bundled seed
-([contract](../contracts/seed-catalog.md)); live always wins. A live record
-fills its gaps — above all the station, for elevators that upstream has not
-linked to a stop place — in this order:
+**Seed overlay.** The bundled seed ([contract](../contracts/seed-catalog.md))
+fills the gaps in the live data; live always wins. Most important is the
+station, for elevators that the provider has not linked to a stop place. A
+live record fills its gaps in this order:
 
 1. From its seed record: seed and live share ids, so it takes whatever it
    lacks.
@@ -103,41 +106,42 @@ linked to a stop place — in this order:
 3. Still without a coordinate: its station's from the seed's `stations` list
    (`stationCoordinated`).
 
-With live data, seed records that live does not answer for are gone upstream
-and stay out. Without live data (offline, failed fetch) the whole seed
-answers, status unknown (FR11).
+With live data, seed records that the live data does not contain no longer
+exist at the provider and stay out. Without live data (offline, failed
+request) the whole seed answers, status unknown (FR11).
 
 **Grouping** (`SearchGrouping`, FR2): region → station → network.
 
 - Region is the federal state (16, Berlin and Brandenburg first, headers only
-  when results span several): from the AGS prefix of the StopPlace's DHID, the
-  seed's `region`, or a Berlin/Brandenburg name heuristic as last resort.
+  when results cover several). It comes from the AGS prefix of the StopPlace's
+  DHID, else the seed's `region`, else, as a last resort, a guess from the
+  name (Berlin or Brandenburg).
 - Stations merge across sources by name.
 - `TransitNetwork.classify` splits a station's elevators into U-Bahn / S-Bahn /
   Regionalverkehr; unmarked street and mezzanine elevators form a "Zugang"
-  bucket. The description decides at S+U stations (the BVG feed carries both),
-  the stop place's transport modes settle what neither feed nor name carries,
-  and DB's description markers ("(S-Bahn)", "S-Bahnsteig") settle DB elevators
-  at stations with S-Bahn and regional trains.
+  bucket. At S+U stations the description decides (the BVG feed serves both).
+  Where neither feed nor name tells, the stop place's transport modes decide.
+  DB's description markers ("(S-Bahn)", "S-Bahnsteig") decide for DB
+  elevators at stations with S-Bahn and regional trains.
 
 ## Timestamps
 
-Each favorite carries two distinct times (FR9); a fresh poll can still return
-stale source data, so they are kept apart.
+Each favorite has two separate times (FR9): a new check can still return old
+source data, so they are kept apart.
 
 | Field | Meaning | Shown |
 |---|---|---|
-| `lastChecked` | when the app last polled | once per list ("Geprüft …"), as the newest of all favorites — they are polled together |
+| `lastChecked` | when the app last checked | once per list ("Geprüft …"), the newest of all favorites, since they are checked together |
 | `lastUpdated` | the source's own update time | per elevator ("Stand …" / "Datenstand"); warning when older than 14 days |
-| `statusSince` | when the current status began: a real transition or absent, never a record-touch time | for disruptions only ("seit …") |
+| `statusSince` | when the current status began: a real status change or absent, never the time a record was merely edited | for disruptions only ("seit …") |
 
-The smallest glanceable surfaces show no time at all (FR14).
+The smallest quick views show no time at all (FR14).
 
-## Aggregate verdict
+## Overall status
 
-`ElevatorSummary` reduces the favorites to one verdict before a glanceable
-surface renders (FR13): pure, platform-free, unit-tested, one vocabulary on
-every surface.
+`ElevatorSummary` reduces the favorites to one overall status (verdict) before
+a quick view draws it (FR13): no side effects, no platform code, unit-tested,
+the same words on every view.
 
 | Verdict | When | Short | Sentence |
 |---|---|---|---|
@@ -146,45 +150,46 @@ every surface.
 | `unknown` | ≥1 unknown, none broken | `?` | `n unbekannt` |
 | `allWorking` | all working | `OK` | `Alle in Betrieb` |
 
-Precedence is broken → unknown → all-clear. "No favorites" is its own case:
-with nothing to monitor, "Alle in Betrieb" would be a false all-clear.
+Order of priority: broken, then unknown, then all working. "No favorites" is
+its own case: with nothing to watch, "Alle in Betrieb" would be false.
 
 ## Status expiry
 
-`StatusExpiry` (FR14a): before a widget or complication renders, every
+`StatusExpiry` (FR14a): before a widget or complication is drawn, every
 elevator whose last successful check (`lastChecked`) is four refresh intervals
 old (`RefreshInterval`, 2 h) is presented as unknown, without its reason and
-"seit …", so a surface that shows no time cannot repeat an old all-clear. Only
+"seit …", so a view that shows no time cannot repeat an old "all working". Only
 what is drawn changes; stores and caches keep the values. The app's own lists
 do not expire; they show "Geprüft …" instead.
 
-iOS schedules a timeline entry at each expiry, so the surface flips without a
-reload. Glance cannot; an Android widget flips on its next render.
+iOS schedules a timeline entry at each expiry, so the view changes without a
+reload. Glance cannot; an Android widget changes the next time it is drawn.
 
 ## Favorites order
 
-Decided once, on write: the store keeps the favorites in the displayed order
-(`FavoritesOrdering`, pure) and every mirror renders the array as it stands, so
-no other surface sorts. Default `brokenFirst` (broken, unknown, working; newest
-first within each group — it depends on the statuses, so a refresh re-derives
-it), alternatively `recentlyAdded` or `manual` (set implicitly by dragging).
+Decided once, when saving: the store keeps the favorites in the displayed
+order (`FavoritesOrdering`, no side effects), and every other view shows the
+list as stored, so no other view sorts. Default `brokenFirst`: broken, unknown,
+working, newest first within each group; it depends on the statuses, so every
+update recalculates it. Alternatives: `recentlyAdded`, or `manual`, which is
+set by dragging.
 
-## Refreshing
+## Updates
 
-Cadence (`RefreshInterval`, also the base of status expiry): every 30 min, on
-app open and foreground, on demand, and in the background within the
-platform's budget (FR5, Q5). Every refresh is the one targeted request and
-ends in the same fan-out to all surfaces. Status requests bypass HTTP caches,
-so a live poll never returns cached data. How background work is scheduled is
+Rhythm (`RefreshInterval`, also the base of status expiry): every 30 min, on
+app open and when it comes to the front, on request, and in the background
+within the platform's limits (FR5, Q5). Every update is the one targeted
+request and passes its result to all views. Status requests bypass HTTP
+caches, so a live check never returns cached data. How background work is scheduled is
 platform-specific.
 
 ## Alerts
 
-Local only (FR21a). The transition rules are shared: compare **per elevator
-id** against the previous evaluation, not by counts — one elevator breaking
-while another is repaired leaves the counts identical and still deserves an
-alert, while a standing disruption must never re-announce itself. Newly
-favorited elevators and a fall back to unknown (source failure, FR10) never
-alert. What carries the alert differs: a user-started Live Activity on iOS,
-standing opt-in notifications on Android (see
+Only from the device (FR21a). Both apps use the same rules for status
+changes: compare **per elevator id** with the previous check, not by counts.
+If one elevator breaks while another is repaired, the counts stay the same,
+but it still deserves an alert. A known disruption must never be announced
+again. New favorites and a fall back to unknown (source failure, FR10) never
+alert. How the alert reaches the user differs: a Live Activity the user
+starts on iOS, notifications the user turns on on Android (see
 [`parity.md`](../requirements/parity.md)).

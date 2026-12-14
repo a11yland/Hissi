@@ -1,9 +1,9 @@
 # Contract: seed catalog
 
-The bundled snapshot of the elevator catalog (D2, FR11). It carries the search
-offline and on first launch, and backfills what the live `depth=0` fetch does
-not serve: source and operator names, region, transport modes, coordinates,
-and the station of elevators that upstream has not linked to a stop place.
+The copy of the elevator catalog shipped with the apps (D2, FR11). It makes
+search work offline and on first start, and fills in what the live `depth=0`
+request does not return: source and operator names, region, transport modes, coordinates,
+and the station of elevators that the provider has not linked to a stop place.
 
 | | |
 |---|---|
@@ -38,8 +38,8 @@ and the station of elevators that upstream has not linked to a stop place.
 | `latitude`, `longitude` | number? | |
 | `sourceName`, `organizationName` | string | e.g. `DB FaSta` / `DB InfraGO` |
 
-`stations[]` — a coordinate for every station the seed uses, the fallback for
-elevators without a centroid: `stationId`, `dhid` (optional,
+`stations[]` — a coordinate for every station the seed uses, for elevators
+without their own position (centroid): `stationId`, `dhid` (optional,
 `de:11000:900001201`), `name`, `region` (optional), `latitude`, `longitude`.
 
 `legacyIds` — ids of the format-1 seed mapped onto live ids, for favorites
@@ -49,13 +49,13 @@ created from an old preview.
 
 - Every record is a live elevator under its live id, so a favorite created from
   the seed is a live favorite from the start.
-- Only the Berlin/Brandenburg elevators are linked to a stop place upstream
+- Only the Berlin/Brandenburg elevators are linked to a stop place by the provider
   (610 of 3238 on 2026-11-21). The DB elevators elsewhere carry a centroid and
   a description but no station; the generator assigns each to the nearest rail
   station within 300 m.
 - Elevators it cannot place (no centroid, or more than 300 m from every
-  station) are reported upstream, not guessed.
-- An unlinked DB elevator added upstream after the last generation stays
+  station) are reported to the provider, not guessed.
+- An unlinked DB elevator added by the provider after the last generation stays
   unsearchable until the next seed.
-- Readers treat missing optional fields as empty; fields are added, never
-  repurposed.
+- Readers treat missing optional fields as empty. New fields may be added;
+  existing fields never change their meaning.

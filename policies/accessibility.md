@@ -12,27 +12,27 @@ parts; on a conflict, fix the repo file.
 ## Target
 
 - **WCAG 2.2 Level AA** is the required minimum for every change.
-- **Level AAA is a bonus goal**: met wherever feasible (e.g. 7:1 text contrast,
+- **Level AAA is an extra goal**: met wherever possible (e.g. 7:1 text contrast,
   1.4.6; 44 by 44 targets, 2.5.5; no timing, 2.2.3; focus not obscured at all,
   2.4.12). Missing AAA alone does not block a release.
 - No product has been formally audited. Each repo's Known barriers section
   lists where it falls short.
-- An AA barrier in a core flow (favorites, search, status, detail, widgets,
-  alerts) is a bug and takes priority over new features.
+- An AA barrier in a core feature (favorites, search, status, detail, widgets,
+  alerts) is a bug and comes before new features.
 
 ## Shared rules
 
 | Rule | Detail | Req. |
 |---|---|---|
-| Status is never color alone | Every status has its own shape plus a word, the same on every surface, app and the website: filled circle with check (working), cross (broken), filled square with question mark (unknown) | Q2, FR7 |
-| Unknown is never shown as working | Includes aggregate verdicts: no false all-clear | D3 |
+| Status is never color alone | Every status has its own shape plus a word, the same everywhere, in the apps and on the website: filled circle with check (working), cross (broken), filled square with question mark (unknown) | Q2, FR7 |
+| Unknown is never shown as working | This includes the overall status: never a false "all working" | D3 |
 | Screen reader first | One element per row, card or widget unit, with a sentence that makes sense on its own, status spoken as words; network badges spelled out ("U-Bahn", not "U") | Q2 |
-| Contrast is tested, not eyeballed | Text colors 7:1 where they carry the tint, status text at least 4.5:1, status symbols at least 3:1 on every ground; guarded by a unit test in the apps | Q6 |
+| Contrast is measured, not judged by eye | Text in the accent color 7:1, status text at least 4.5:1, status symbols at least 3:1 on every background; a unit test in each app checks this | Q6 |
 | Target size | At least 24 pt / dp / CSS px (AA floor); the goal for every control is 44 (2.5.5, AAA). A control below 44 is a known barrier | Q6 |
 | No gesture-only action | Drag, swipe, long press and pull each have a single-tap or accessibility-action alternative | — |
-| Status changes are announced | Errors, pending refresh and results that appear without focus moving go through a live region or announcement; routine polls speak only on a real change | — |
+| Status changes are announced | Errors, a running update and results that appear without moving the focus are announced to the screen reader; regular updates speak only on a real change | — |
 | Text scales | System text styles, no fixed heights on text that can grow; checked at the largest setting | — |
-| Motion is optional | Non-essential animation respects the reduced-motion setting | — |
+| Motion is optional | Animation that is not needed follows the reduced-motion setting | — |
 | Permissions in context | Location and notification prompts only after a tap on the matching control | FR19 |
 | Languages | German (source) and English | Q1 |
 

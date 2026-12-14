@@ -19,7 +19,7 @@ build steps stay in each app repo.
   a release; the options are titled `X.Y.0 – <theme>`. There are no milestones
   in the repos.
 - One option per major or minor release, for both apps and the website changes
-  that go with it (news entry, legal texts). Patch releases have none.
+  that go with it (news entry, legal texts). Patch releases get no option.
 - An item without a `Release` is not planned.
 - Whatever belongs to a release has an issue here. A pull request in an app
   repo gets the same `Release` and references its issue:
