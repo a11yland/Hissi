@@ -13,11 +13,11 @@ and [Hissi-Android `docs/`](https://github.com/a11yland/Hissi-Android/tree/main/
 | Goal | Consequence | Req. |
 |---|---|---|
 | No backend | No server, push service or account of ours. Every client talks to the data source directly; alerts are local | Q3, FR21a |
-| One data source | transit.accessibility.cloud only, for live data and the bundled seed. Gaps are reported to the provider, not patched in the app | D1, D2 |
+| Few data sources | transit.accessibility.cloud is the main source, for live data and the bundled seed; a regional feed is added only where it has no coverage. Sources fail independently. Gaps in a source's data are reported to that source, not patched in the app | D1, D2 |
 | Unknown beats wrong | Every step that combines data (join, merge, overall status) keeps "unknown" separate and never produces a false "working" or a false "all working" | D3, FR7 |
 | Native per platform, one behavior | Each app is native (Swift/SwiftUI, Kotlin/Compose). The logic without UI or platform code lives in a shared core: iOS `Shared/` and Android `:core`, ported by hand with the same type names. Both run their tests against the same JSON fixtures, so a difference between them fails CI. Kotlin Multiplatform was rejected (see Hissi-Android [`docs/android-plan.md`](https://github.com/a11yland/Hissi-Android/blob/main/docs/android-plan.md)) | — |
 | One update path | App, widgets, watch, alerts and shortcuts update through the same code and pass the result to every view, so no view shows older data than another | FR5, FR6 |
-| Low load on the data provider | Few requests: one shared update rhythm, one targeted request per favorites update, a catalog that is cached and saved to disk, responses limited to the needed fields (`select[]`) | Q4 |
+| Low load on the data providers | Few requests: one shared update rhythm, one targeted request per favorites update, a catalog that is cached and saved to disk, responses limited to the needed fields (`select[]`) | Q4 |
 | The phone app owns the favorites | Created and managed only there; every other view only shows them | FR4 |
 
 ## Shared core

@@ -37,10 +37,11 @@ yet tracked.
 | FR14a | ✓ widgets, lock screen and complications change by themselves at the expiry time. Lists in larger widgets expire with the overall status | ◐ in the favorites widget, all sizes. It changes only when the widget is next drawn, so not at all while the app is force-stopped |
 | FR17 | ✓ | ✓ banner while updating; shipped station list on first start |
 | FR18 | ✓ | ✓ welcome and onboarding screens |
+| FR18a | ○ ([#3]) | ○ ([#3]) |
 | FR19 | ✓ | ✓ |
 | FR19a | ✓ | ◐ a button above the search field instead of in the toolbar, with and without favorites ([#21]) |
 | FR19b | ✓ | ○ Wear OS not decided ([#13]) |
-| FR19c | ◐ the nearby widget lists only stations with a broken or unknown elevator (small: the nearest such station); otherwise it shows one "all working" line ([#22]) | ✓ the nearest station when small, the nearest three when wide, eight when tall, sorted by distance only. Uses the app's location permission and says so when it is missing |
+| FR19c | ◐ the nearby widget lists only stations with a broken or unknown elevator (small: the nearest such station); otherwise it shows one "all working" line ([#22]); no expiry ([#29]) | ◐ the nearest station when small, the nearest three when wide, eight when tall, sorted by distance only. Uses the app's location permission and says so when it is missing; no expiry ([#29]) |
 | FR20 | ✓ Shortcuts app, Spotlight, Siri | ◐ launcher shortcuts open nearby or favorites but report no status. Google Assistant actions postponed ("effectively dead", [`android-plan.md`][android-plan]) |
 | FR21a | ◐ only inside a live status the user started (FR21). After a failed update (FR10), a known disruption alerts again (broken → unknown → broken) ([#19]) | ✓ alerts the user turns on and that keep running, checked every 30 min, one notification channel. A failed update keeps the last known state, so nothing is repeated |
 
@@ -78,6 +79,7 @@ station list (built in Hissi-iOS, copied to Hissi-Android for each release).
 | Answers via voice and shortcuts | App Intents | launcher shortcuts only | Google Assistant actions are effectively dead ([`android-plan.md`][android-plan]); the widget answers without opening the app |
 
 [android-plan]: https://github.com/a11yland/Hissi-Android/blob/main/docs/android-plan.md
+[#3]: https://github.com/a11yland/Hissi/issues/3
 [#7]: https://github.com/a11yland/Hissi/issues/7
 [#13]: https://github.com/a11yland/Hissi/issues/13
 [#19]: https://github.com/a11yland/Hissi/issues/19
@@ -86,3 +88,4 @@ station list (built in Hissi-iOS, copied to Hissi-Android for each release).
 [#22]: https://github.com/a11yland/Hissi/issues/22
 [#23]: https://github.com/a11yland/Hissi/issues/23
 [#25]: https://github.com/a11yland/Hissi/issues/25
+[#29]: https://github.com/a11yland/Hissi/issues/29

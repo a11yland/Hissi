@@ -51,7 +51,7 @@ status.
 operator's reason (in German), the data source, the operator, how current the
 information is, and where the station is, to plan a detour.
 
-**UC5 — Poor conditions.** Without network, or when the data provider fails,
+**UC5 — Poor conditions.** Without network, or when a data provider fails,
 the app still finds stations (from a station list shipped with the app) and
 shows the last known status. It marks that status as possibly out of date and
 never makes one up.
@@ -83,10 +83,11 @@ phone or the watch alone.
 | FR14a | If the app has not checked an elevator successfully for 2 hours (four update intervals, FR5), these views show it as unknown, without its reason or "since" time. An old "all working" never looks current (D3). Lists in widgets change together with the overall status. Where the platform allows it, the view changes by itself, without an update | UC3, UC5 |
 | FR17 | Search shows results at once from saved data and updates them when new data arrives. While it updates, the user sees that statuses may still change. On the very first start, the app lists station names without status until data arrives; the user can already add these elevators as favorites | UC1, UC5 |
 | FR18 | On first start, a one-time welcome introduces search, favorites and quick views. A release with release notes shows a one-time "What's New" screen; other releases show nothing | UC1–UC3 |
+| FR18a | The app asks for a store rating at most once per version, and only after it has helped: never in an error or disruption state or over an open sheet. "Über Hissi" always offers "Hissi bewerten". Only local counters, nothing is sent (Q3) | — |
 | FR19 | When the user taps a button and allows location access while the app is open, the app shows stations **within walking distance** (1 km) and their elevator status. The app names the distance. If no station is in reach, it says so instead of showing one a car ride away. The location stays on the device; it is never saved or sent (Q3) | UC1, UC6 |
 | FR19a | The phone app always offers the nearby search: as a button in the toolbar of the favorites screen, with or without favorites. It finds the location and opens the search in one step | UC6 |
 | FR19b | The watch shows nearby stations by itself (own location, own station list), so it works without the phone: a nearby screen above the favorites, and an "In der Nähe" complication that opens it from the watch face. A tap on a station shows its elevators | UC6 |
-| FR19c | A home screen widget shows nearby stations and their status, either only the nearest one or a list. Without location access for the widget, it says so | UC6 |
+| FR19c | A home screen widget shows nearby stations and their status, either only the nearest one or a list. Without location access for the widget, it says so. If the last successful status request is older than 2 hours (four update intervals, FR5), every station on the widget shows "unknown"; where the platform allows it, the widget changes by itself (D3) | UC5, UC6 |
 | FR20 | The user gets an answer to "Is my route okay?" without opening the app: through the platform's shortcuts, search and voice assistant. These report the overall status and the status of each favorite, and work without any setup | UC2, UC3 |
 | FR21a | The app **alerts** the user when a watched elevator breaks down or works again. It is the app's only active warning, so it only fires on real changes and never repeats a known disruption. The user turns alerts on; how they work differs by platform ([`parity.md`](parity.md)) | UC2, UC4 |
 
@@ -114,8 +115,8 @@ above.
 
 | # | Requirement |
 |---|-------------|
-| D1 | All status data comes from one provider, transit.accessibility.cloud. It collects the operators' feeds (incl. DB FaSta, BVG) itself; the apps add no other source |
-| D2 | The station list shipped with the app comes from the same provider. Elevators that cannot be assigned to a station are left out; gaps are reported to the provider, not patched in the app ([seed catalog](../contracts/seed-catalog.md)) |
+| D1 | The main data provider is transit.accessibility.cloud, which collects the operators' feeds (incl. DB FaSta, BVG) itself. Where it has no coverage, the apps may add a regional operator's feed as a further provider. Each provider fails on its own: if one fails, its elevators show "unknown" (D3) and the others are not affected |
+| D2 | The station list shipped with the app comes from the same providers. Elevators that cannot be assigned to a station are left out; gaps in a provider's data are reported to that provider, not patched in the app ([seed catalog](../contracts/seed-catalog.md)) |
 | D3 | "Unknown" is better than a wrong answer: if a source delivers no usable status, the app shows "unknown", never a false "working" |
 | D4 | Coverage: all networks in Berlin and Brandenburg, plus Deutsche Bahn elevators everywhere else in Germany, as far as transit.accessibility.cloud provides them (extended beyond Berlin and Brandenburg on 2026-11-21). The station list shipped with the app covers BVG, VBB and DB nationwide |
 
@@ -126,7 +127,7 @@ above.
 | Q1 | The app is fully available in German and English. The user chooses the language per app in the system settings. Elevator descriptions follow that language where the provider has a translation, otherwise they are German |
 | Q2 | The app is fully usable with the platform's screen reader (VoiceOver, TalkBack). Status is never shown by color alone |
 | Q3 | No accounts, no tracking. Favorites stay on the user's devices and in their own platform account (FR4a), never on a server of ours |
-| Q4 | Hissi keeps the load on the data provider low: few requests, and only the data it needs ([architecture](../architecture/architecture.md#goals)) |
+| Q4 | Hissi keeps the load on each data provider low: few requests, and only the data it needs ([architecture](../architecture/architecture.md#goals)) |
 | Q5 | Background updates keep quick views current: in normal use, the last successful check is never older than 2 hours, so quick views rarely show "unknown" because of FR14a. Updates stay within the platform's limits for background work and add no work beyond the update rhythm (FR5), so Hissi does not drain the battery |
 | Q6 | Touch targets are at least 44 pt/dp (WCAG 2.2 SC 2.5.5, AAA). Every color that carries text meets AAA contrast (7:1, SC 1.4.6): the accent color (buttons, links) on every background it appears on, and the white letters on the network badges. A unit test checks this. Status colors stay at AA for now |
 
