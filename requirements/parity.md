@@ -41,7 +41,7 @@ yet tracked.
 | FR19 | ✓ | ✓ |
 | FR19a | ✓ | ◐ a button above the search field instead of in the toolbar, with and without favorites ([#21]) |
 | FR19b | ✓ | ○ Wear OS not decided ([#13]) |
-| FR19c | ✓ the nearest station when small, the nearest three when medium, eight when large, sorted by distance only. Every station shows "unknown" 2 hours after the last successful status request; the widget changes by itself at that time | ◐ the nearest station when small, the nearest three when wide, eight when tall, sorted by distance only. Uses the app's location permission and says so when it is missing, but gets no position while the app is in the background, so the home screen mostly shows "location not available" ([#32]). Asks for the status each time it is drawn and shows "unknown" when the request fails; a widget that is not drawn again keeps its last status |
+| FR19c | ✓ the nearest station when small, the nearest three when medium, eight when large, sorted by distance only. Every station shows "unknown" 2 hours after the last successful status request; the widget changes by itself at that time | – no nearby widget. With the "while in use" permission Android gives a widget no position while the app is in the background, so it mostly showed "location not available"; removed in 1.6. A launcher shortcut opens nearby instead (see "Deliberate differences") |
 | FR20 | ✓ Shortcuts app, Spotlight, Siri | ◐ launcher shortcuts open nearby or favorites but report no status. Google Assistant actions postponed ("effectively dead", [`android-plan.md`][android-plan]) |
 | FR21a | ◐ only inside a live status the user started (FR21). A failed update keeps the last known state, so nothing is repeated | ✓ alerts the user turns on and that keep running, checked every 30 min, one notification channel. A failed update keeps the last known state, so nothing is repeated |
 
@@ -76,6 +76,7 @@ station list (built in Hissi-iOS, copied to Hissi-Android for each release).
 |---|---|---|---|
 | Disruption alerts | live status the user starts, 2 h or until repaired | standing alerts | Both alert from the device, without a push server. Without one, an iOS Live Activity cannot run permanently; Android background work can |
 | Watch | watchOS app and complications | none | Wear OS: decide after v1; mirrored notifications cover the basic need |
+| Nearby on the home screen | nearby widget (FR19c) | launcher shortcut that opens nearby in the app | iOS extends the app's location permission to its widgets. Android gives a widget a position in the background only with "Allow all the time", which needs a second permission dialog and Play's review for background location |
 | Answers via voice and shortcuts | App Intents | launcher shortcuts only | Google Assistant actions are effectively dead ([`android-plan.md`][android-plan]); the widget answers without opening the app |
 
 [android-plan]: https://github.com/a11yland/Hissi-Android/blob/main/docs/android-plan.md
@@ -86,4 +87,3 @@ station list (built in Hissi-iOS, copied to Hissi-Android for each release).
 [#21]: https://github.com/a11yland/Hissi/issues/21
 [#25]: https://github.com/a11yland/Hissi/issues/25
 [#31]: https://github.com/a11yland/Hissi/issues/31
-[#32]: https://github.com/a11yland/Hissi/issues/32

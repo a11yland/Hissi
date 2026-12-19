@@ -33,7 +33,7 @@ Same names on both platforms unless noted.
 | `MonitoredElevator` | a favorite with its last known status and both timestamps |
 | `ElevatorRefresher` (iOS) / `FavoritesRefresher` (Android) | the single favorites refresh |
 | `SearchGrouping`, `TransitRegion`, `TransitNetwork` | region → station → network grouping |
-| `NearbyStations` | sorts the catalog by distance, on the device; the nearby widget uses the catalog the app built and never builds one itself (FR19c) |
+| `NearbyStations` | sorts the catalog by distance, on the device; the iOS nearby widget uses the catalog the app built and never builds one itself (FR19c) |
 | `ElevatorSummary` | the overall status |
 | `StatusExpiry` | presents a status without a recent successful check as unknown |
 | `FavoritesOrdering` | displayed order of the favorites |
