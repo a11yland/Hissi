@@ -54,7 +54,7 @@ yet tracked.
 | FR15b | ✓ | – |
 | FR16, FR16a | ◐ watch complications as specified, except the inline nearby complication (location icon, no logo). The iPhone lock screen widgets show the app name ("Hissi" in rectangular, "Hissi: …" inline and in VoiceOver) ([#20]) | – |
 | FR20a | ✓ | – |
-| FR21, FR21b, FR21c | ◐ ends at the first update after 2 h or after the repair, not by a timer. Out-of-date marker on the lock screen and the watch, not in the Dynamic Island ([#23]) | – replaced by standing alerts (FR21a); a live status the user can start is postponed |
+| FR21, FR21b, FR21c | ✓ a trip shows "ended" at its end time by itself and is removed when the app next runs; "until repaired" ends at the first update with nothing broken. Out-of-date marker on the lock screen, on the watch and in every Dynamic Island view | – replaced by standing alerts (FR21a); a live status the user can start is postponed |
 
 ## Quality
 
@@ -84,7 +84,6 @@ station list (built in Hissi-iOS, copied to Hissi-Android for each release).
 [#13]: https://github.com/a11yland/Hissi/issues/13
 [#20]: https://github.com/a11yland/Hissi/issues/20
 [#21]: https://github.com/a11yland/Hissi/issues/21
-[#23]: https://github.com/a11yland/Hissi/issues/23
 [#25]: https://github.com/a11yland/Hissi/issues/25
 [#31]: https://github.com/a11yland/Hissi/issues/31
 [#32]: https://github.com/a11yland/Hissi/issues/32
