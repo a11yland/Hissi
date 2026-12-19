@@ -105,6 +105,10 @@ live record fills its gaps in this order:
    those records all agree.
 3. Still without a coordinate: its station's from the seed's `stations` list
    (`stationCoordinated`).
+4. A coordinate more than 1 km from its station (`isMisplaced`, the walking
+   radius of FR19) is a data error: the station's coordinate replaces it, so
+   one wrong elevator cannot move its station in "nearby" (issue #12). This
+   also holds for the seed's own coordinates when it answers alone.
 
 With live data, seed records that the live data does not contain no longer
 exist at the provider and stay out. Without live data (offline, failed
