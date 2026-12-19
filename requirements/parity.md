@@ -41,7 +41,7 @@ yet tracked.
 | FR19 | ✓ | ✓ |
 | FR19a | ✓ | ◐ a button above the search field instead of in the toolbar, with and without favorites ([#21]) |
 | FR19b | ✓ | ○ Wear OS not decided ([#13]) |
-| FR19c | ◐ the nearby widget lists only stations with a broken or unknown elevator (small: the nearest such station); otherwise it shows one "all working" line ([#22]); no expiry ([#29]) | ◐ the nearest station when small, the nearest three when wide, eight when tall, sorted by distance only. Uses the app's location permission and says so when it is missing; no expiry ([#29]) |
+| FR19c | ✓ the nearest station when small, the nearest three when medium, eight when large, sorted by distance only. Every station shows "unknown" 2 hours after the last successful status request; the widget changes by itself at that time | ◐ the nearest station when small, the nearest three when wide, eight when tall, sorted by distance only. Uses the app's location permission and says so when it is missing, but gets no position while the app is in the background, so the home screen mostly shows "location not available" ([#32]). Asks for the status each time it is drawn and shows "unknown" when the request fails; a widget that is not drawn again keeps its last status |
 | FR20 | ✓ Shortcuts app, Spotlight, Siri | ◐ launcher shortcuts open nearby or favorites but report no status. Google Assistant actions postponed ("effectively dead", [`android-plan.md`][android-plan]) |
 | FR21a | ◐ only inside a live status the user started (FR21). A failed update keeps the last known state, so nothing is repeated | ✓ alerts the user turns on and that keep running, checked every 30 min, one notification channel. A failed update keeps the last known state, so nothing is repeated |
 
@@ -84,8 +84,7 @@ station list (built in Hissi-iOS, copied to Hissi-Android for each release).
 [#13]: https://github.com/a11yland/Hissi/issues/13
 [#20]: https://github.com/a11yland/Hissi/issues/20
 [#21]: https://github.com/a11yland/Hissi/issues/21
-[#22]: https://github.com/a11yland/Hissi/issues/22
 [#23]: https://github.com/a11yland/Hissi/issues/23
 [#25]: https://github.com/a11yland/Hissi/issues/25
-[#29]: https://github.com/a11yland/Hissi/issues/29
 [#31]: https://github.com/a11yland/Hissi/issues/31
+[#32]: https://github.com/a11yland/Hissi/issues/32
