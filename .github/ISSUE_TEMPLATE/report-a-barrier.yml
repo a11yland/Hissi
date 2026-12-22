@@ -1,0 +1,38 @@
+# Linked by file name and field ids from both apps ("About Hissi" → "Report a
+# barrier", FeedbackLinks), which prefill `app` (?app=…). Never rename the file
+# or the ids: released apps would open an empty form. German twin:
+# barriere-melden.yml (same ids).
+name: Report a barrier
+description: Something in the Hissi app is hard or impossible for you to use.
+title: "a11y: "
+labels: ["a11y"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping make Hissi accessible. This issue is **public**: don't include personal data such as your home station or your location. Would you rather not write in public? The e-mail address is on [hissi.app/en/support](https://hissi.app/en/support/). Website problems go to [Hissi-Web](https://github.com/a11yland/Hissi-Web/issues).
+  - type: textarea
+    id: problem
+    attributes:
+      label: What happened?
+      description: Where in the app, what did you try, what didn't work?
+    validations:
+      required: true
+  - type: input
+    id: app
+    attributes:
+      label: App, device and system
+      description: Filled in by the app when you come from "About Hissi".
+      placeholder: Hissi 1.7.0, iPhone 16, iOS 26.2 · Hissi 1.7.0, Pixel 8, Android 16
+  - type: checkboxes
+    id: assistive
+    attributes:
+      label: What do you use?
+      options:
+        - label: VoiceOver or TalkBack
+        - label: Voice Control or Voice Access
+        - label: Switch Control or Switch Access
+        - label: Larger text or display size
+        - label: Zoom or magnification
+        - label: Keyboard
+        - label: Something else (please describe above)

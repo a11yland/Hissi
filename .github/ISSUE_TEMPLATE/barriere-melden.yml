@@ -1,51 +1,38 @@
-name: Barriere melden / Report a barrier
-description: Etwas in der Hissi-App ist für dich schwer oder nicht bedienbar. / Something in the Hissi app is hard or impossible for you to use.
+# Linked by file name and field ids from both apps ("Über Hissi" → "Barriere
+# melden", FeedbackLinks), which prefill `app` (?app=…). Never rename the file
+# or the ids: released apps would open an empty form. English twin:
+# report-a-barrier.yml (same ids).
+name: Barriere melden
+description: Etwas in der Hissi-App ist für dich schwer oder nicht bedienbar.
 title: "a11y: "
 labels: ["a11y"]
 body:
   - type: markdown
     attributes:
       value: |
-        Danke, dass du uns hilfst, Hissi barrierefrei zu machen. Du kannst auf Deutsch oder Englisch schreiben. Ohne GitHub-Konto erreichst du uns über [hissi.app/support](https://hissi.app/support/). Probleme mit der Website gehören nach [Hissi-Web](https://github.com/a11yland/Hissi-Web/issues).
-
-        Thank you for helping make Hissi accessible. Write in German or English. Without a GitHub account, reach us via [hissi.app/en/support](https://hissi.app/en/support/). Website problems go to [Hissi-Web](https://github.com/a11yland/Hissi-Web/issues).
+        Danke, dass du uns hilfst, Hissi barrierefrei zu machen. Dieses Issue ist **öffentlich**: Schreib keine persönlichen Daten hinein, etwa deine Heimatstation oder deinen Standort. Du möchtest lieber nicht öffentlich schreiben? Die E-Mail-Adresse steht auf [hissi.app/support](https://hissi.app/support/). Probleme mit der Website gehören nach [Hissi-Web](https://github.com/a11yland/Hissi-Web/issues).
   - type: textarea
     id: problem
     attributes:
-      label: Was ist passiert? / What happened?
-      description: Wo in der App, was hast du versucht, was ging nicht? / Where in the app, what did you try, what didn't work?
+      label: Was ist passiert?
+      description: Wo in der App, was hast du versucht, was ging nicht?
     validations:
       required: true
-  - type: dropdown
+  - type: input
     id: app
     attributes:
-      label: App
-      options:
-        - iPhone / iPad
-        - Mac
-        - Apple Watch
-        - Android
-    validations:
-      required: true
-  - type: input
-    id: version
-    attributes:
-      label: App-Version / App version
-      description: Steht unter „Über Hissi“. / Shown under "About Hissi".
-  - type: input
-    id: device
-    attributes:
-      label: Gerät und Systemversion / Device and OS version
-      placeholder: iPhone 16, iOS 26.2
+      label: App, Gerät und System
+      description: Füllt die App selbst aus, wenn du über „Über Hissi“ kommst.
+      placeholder: Hissi 1.7.0, iPhone 16, iOS 26.2 · Hissi 1.7.0, Pixel 8, Android 16
   - type: checkboxes
     id: assistive
     attributes:
-      label: Was nutzt du dabei? / What do you use?
+      label: Was nutzt du dabei?
       options:
-        - label: VoiceOver / TalkBack
-        - label: Sprachsteuerung / Voice Control / Voice Access
-        - label: Schaltersteuerung / Switch Control / Switch Access
-        - label: Große Schrift oder Anzeigegröße / Larger text or display size
-        - label: Zoom / Vergrößerung / Magnification
-        - label: Tastatur / Keyboard
-        - label: Etwas anderes (bitte oben beschreiben) / Something else (please describe above)
+        - label: VoiceOver oder TalkBack
+        - label: Sprachsteuerung (Voice Control, Voice Access)
+        - label: Schaltersteuerung (Switch Control, Switch Access)
+        - label: Große Schrift oder Anzeigegröße
+        - label: Zoom oder Vergrößerung
+        - label: Tastatur
+        - label: Etwas anderes (bitte oben beschreiben)
