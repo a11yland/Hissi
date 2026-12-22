@@ -46,8 +46,11 @@ step across the three repos.
   the `iOS` or `Android` label; without either it concerns both. The app
   repos' own trackers are not used.
 - Website issues live in [a11yland/Hissi-Web issues](https://github.com/a11yland/Hissi-Web/issues).
-- Every accessibility issue carries the `a11y` label. Maintainers add labels a
-  reporter cannot set.
+- Every accessibility issue carries the `a11y` label. The form
+  [Barriere melden](https://github.com/a11yland/Hissi/issues/new?template=barriere-melden.yml)
+  sets it for any reporter (a `labels=` link parameter works only for people
+  with triage rights); both apps link to it from "Über Hissi". Maintainers add
+  the platform label.
 - Without a GitHub account: the e-mail address on
   [hissi.app/support](https://hissi.app/support/) (English:
   [hissi.app/en/support](https://hissi.app/en/support/)); a maintainer files

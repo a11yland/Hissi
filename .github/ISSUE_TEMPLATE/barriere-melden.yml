@@ -1,0 +1,51 @@
+name: Barriere melden / Report a barrier
+description: Etwas in der Hissi-App ist für dich schwer oder nicht bedienbar. / Something in the Hissi app is hard or impossible for you to use.
+title: "a11y: "
+labels: ["a11y"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Danke, dass du uns hilfst, Hissi barrierefrei zu machen. Du kannst auf Deutsch oder Englisch schreiben. Ohne GitHub-Konto erreichst du uns über [hissi.app/support](https://hissi.app/support/). Probleme mit der Website gehören nach [Hissi-Web](https://github.com/a11yland/Hissi-Web/issues).
+
+        Thank you for helping make Hissi accessible. Write in German or English. Without a GitHub account, reach us via [hissi.app/en/support](https://hissi.app/en/support/). Website problems go to [Hissi-Web](https://github.com/a11yland/Hissi-Web/issues).
+  - type: textarea
+    id: problem
+    attributes:
+      label: Was ist passiert? / What happened?
+      description: Wo in der App, was hast du versucht, was ging nicht? / Where in the app, what did you try, what didn't work?
+    validations:
+      required: true
+  - type: dropdown
+    id: app
+    attributes:
+      label: App
+      options:
+        - iPhone / iPad
+        - Mac
+        - Apple Watch
+        - Android
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: App-Version / App version
+      description: Steht unter „Über Hissi“. / Shown under "About Hissi".
+  - type: input
+    id: device
+    attributes:
+      label: Gerät und Systemversion / Device and OS version
+      placeholder: iPhone 16, iOS 26.2
+  - type: checkboxes
+    id: assistive
+    attributes:
+      label: Was nutzt du dabei? / What do you use?
+      options:
+        - label: VoiceOver / TalkBack
+        - label: Sprachsteuerung / Voice Control / Voice Access
+        - label: Schaltersteuerung / Switch Control / Switch Access
+        - label: Große Schrift oder Anzeigegröße / Larger text or display size
+        - label: Zoom / Vergrößerung / Magnification
+        - label: Tastatur / Keyboard
+        - label: Etwas anderes (bitte oben beschreiben) / Something else (please describe above)
