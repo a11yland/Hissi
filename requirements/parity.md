@@ -42,6 +42,7 @@ yet tracked.
 | FR19a | ✓ | ◐ a button above the search field instead of in the toolbar, with and without favorites ([#21]) |
 | FR19b | ✓ | ○ Wear OS not decided ([#13]) |
 | FR19c | ✓ the nearest station when small, the nearest three when medium, eight when large, sorted by distance only. Every station shows "unknown" 2 hours after the last successful status request; the widget changes by itself at that time | – no nearby widget. With the "while in use" permission Android gives a widget no position while the app is in the background, so it mostly showed "location not available"; removed in 1.6. A launcher shortcut opens nearby instead (see "Deliberate differences") |
+| FR19d | ✓ beside the list where the width is regular (iPad, Mac, iPhone Duo's inner display) | ✓ |
 | FR20 | ✓ Shortcuts app, Spotlight, Siri | ◐ launcher shortcuts open nearby or favorites but report no status. Google Assistant actions postponed ("effectively dead", [`android-plan.md`][android-plan]) |
 | FR21a | ◐ only inside a live status the user started (FR21). A failed update keeps the last known state, so nothing is repeated | ✓ alerts the user turns on and that keep running, checked every 30 min, one notification channel. A failed update keeps the last known state, so nothing is repeated |
 
