@@ -16,7 +16,7 @@ and [Hissi-Android `docs/`](https://github.com/a11yland/Hissi-Android/tree/main/
 | Few data sources | transit.accessibility.cloud is the main source, for live data and the bundled seed; a regional feed is added only where it has no coverage. Sources fail independently. Gaps in a source's data are reported to that source, not patched in the app | D1, D2 |
 | Unknown beats wrong | Every step that combines data (join, merge, overall status) keeps "unknown" separate and never produces a false "working" or a false "all working" | D3, FR7 |
 | Native per platform, one behavior | Each app is native (Swift/SwiftUI, Kotlin/Compose). The logic without UI or platform code lives in a shared core: iOS `Shared/` and Android `:core`, ported by hand with the same type names. Both run their tests against the same JSON fixtures, so a difference between them fails CI. Kotlin Multiplatform was rejected (see Hissi-Android [`docs/android-plan.md`](https://github.com/a11yland/Hissi-Android/blob/main/docs/android-plan.md)) | — |
-| One update path | App, widgets, watch, alerts and shortcuts update through the same code and pass the result to every view, so no view shows older data than another | FR5, FR6 |
+| One update path | App, widgets, watch, car, alerts and shortcuts update through the same code and pass the result to every view, so no view shows older data than another | FR5, FR6 |
 | Low load on the data providers | Few requests: one shared update rhythm, one targeted request per favorites update, a catalog that is cached and saved to disk, responses limited to the needed fields (`select[]`) | Q4 |
 | The phone app owns the favorites | Created and managed only there; every other view only shows them | FR4 |
 
@@ -37,6 +37,7 @@ Same names on both platforms unless noted.
 | `ElevatorSummary` | the overall status |
 | `StatusExpiry` | presents a status without a recent successful check as unknown |
 | `FavoritesOrdering` | displayed order of the favorites |
+| `CarPlayContent` (iOS; Android open, [#35](https://github.com/a11yland/Hissi/issues/35)) | what the car's screen shows: stations, their status, their elevators |
 | `LiveStatus` (iOS) / `DisruptionAlert` (Android) | alert transition rules |
 | `RefreshInterval` | update intervals |
 | `Palette`, `WCAGContrast` / `WcagContrast` | colors and their contrast tests |
@@ -159,7 +160,8 @@ its own case: with nothing to watch, "Alle in Betrieb" would be false.
 
 ## Status expiry
 
-`StatusExpiry` (FR14a): before a widget or complication is drawn, every
+`StatusExpiry` (FR14a): before a widget, a complication or the car's screen
+(FR22) is drawn, every
 elevator whose last successful check (`lastChecked`) is four refresh intervals
 old (`RefreshInterval`, 2 h) is presented as unknown, without its reason and
 "seit …", so a view that shows no time cannot repeat an old "all working". Only
@@ -168,6 +170,32 @@ do not expire; they show "Geprüft …" instead.
 
 iOS schedules a timeline entry at each expiry, so the view changes without a
 reload. Glance cannot; an Android widget changes the next time it is drawn.
+
+## Car
+
+`CarPlayContent` (FR22, iOS only so far) turns the favorites into what the
+car's screen shows: no side effects, no platform code, unit-tested; the
+platform's templates only draw it. It holds finished strings, so two contents
+are equal exactly when the screen would look the same, and the templates are
+only touched when something visible changed.
+
+- **Stations:** the favorites grouped by station name, in the favorites'
+  order, after status expiry. A station with one saved elevator shows that
+  elevator's status sentence, one with several the roll-up of the nearby rows
+  ("1 von 2 außer Betrieb").
+- **Row limit:** only when the car allows fewer rows than there are stations
+  does urgency replace the user's order (broken, unknown, working), so a
+  broken elevator never falls off the end. The header names the rest
+  ("+ n weitere").
+- **Header:** "Geprüft …" from the newest `lastChecked`, or the failure
+  notice of the last update.
+- **Station:** its saved elevators by urgency, at most 10 lines, and driving
+  directions to the first elevator with a coordinate; without one, none.
+- **Updates:** the app's own update path, due when the newest `lastChecked`
+  is 10 minutes old (`RefreshInterval`, the live status cadence), checked
+  once a minute while on screen. The newest check, not the oldest: an
+  elevator that is gone at the provider never gets a new one and would keep
+  the app requesting.
 
 ## Favorites order
 
