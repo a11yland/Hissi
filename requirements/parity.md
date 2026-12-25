@@ -20,7 +20,7 @@ yet tracked.
 | # | iOS | Android |
 |---|-----|---------|
 | FR1 | ✓ | ✓ |
-| FR2 | ✓ | ✓ same grouping logic as iOS |
+| FR2 | ◐ a station with several networks still shows their logos in its title ([#36]) | ◐ same grouping logic as iOS; station title as on iOS ([#36]) |
 | FR3 | ✓ | ✓ |
 | FR4 | ✓ iPhone, iPad and Mac manage favorites; widgets, watch and complications show them | ✓ the app manages favorites; widgets show them |
 | FR4a | ✓ iCloud | ○ postponed, no sync storage chosen yet. Android's own backup is not turned off, so it may restore favorites: by default, not by design |
@@ -36,16 +36,18 @@ yet tracked.
 | FR14 | ✓ | ✓ the small widget shows no time |
 | FR14a | ✓ widgets, lock screen and complications change by themselves at the expiry time. Lists in larger widgets expire with the overall status | ◐ in the favorites widget, all sizes. It changes only when the widget is next drawn, so not at all while the app is force-stopped |
 | FR17 | ✓ | ✓ banner while updating; shipped station list on first start |
+| FR17a | ○ recent searches are always expanded and share their screen with the nearby stations ([#36]) | ○ as on iOS ([#36]) |
 | FR18 | ✓ | ✓ welcome and onboarding screens |
 | FR18a | ○ ([#3]) | ○ ([#3]) |
 | FR19 | ✓ | ✓ |
-| FR19a | ✓ | ◐ a button above the search field instead of in the toolbar, with and without favorites ([#21]) |
+| FR19a | ◐ the button opens the search screen, titled "Letzte Suchen", with the nearby stations above the recent searches ([#36]) | ◐ a button above the search field instead of in the toolbar, with and without favorites ([#21]); opens the search screen as on iOS ([#36]) |
 | FR19b | ✓ | ○ Wear OS not decided ([#13]) |
 | FR19c | ✓ the nearest station when small, the nearest three when medium, eight when large, sorted by distance only. Every station shows "unknown" 2 hours after the last successful status request; the widget changes by itself at that time | – no nearby widget. With the "while in use" permission Android gives a widget no position while the app is in the background, so it mostly showed "location not available"; removed in 1.6. A launcher shortcut opens nearby instead (see "Deliberate differences") |
 | FR19d | ✓ beside the list where the width is regular (iPad, Mac, iPhone Duo's inner display) | ✓ |
 | FR20 | ✓ Shortcuts app, Spotlight, Siri | ◐ launcher shortcuts open nearby or favorites but report no status. Google Assistant actions postponed ("effectively dead", [`android-plan.md`][android-plan]) |
 | FR21a | ◐ only inside a live status the user started (FR21). A failed update keeps the last known state, so nothing is repeated | ✓ alerts the user turns on and that keep running, checked every 30 min, one notification channel. A failed update keeps the last known state, so nothing is repeated |
 | FR22 | ✓ CarPlay app (driving task category); directions open in Apple Maps on the car's screen. Not checked in a real car or with VoiceOver | ○ Android Auto, [#35] |
+| FR23 | ◐ the widgets open their list, but a hidden sidebar stays hidden ([#36]) | ✓ one column only; no nearby widget (see below) |
 
 ## Platform-specific
 
@@ -90,3 +92,4 @@ station list (built in Hissi-iOS, copied to Hissi-Android for each release).
 [#25]: https://github.com/a11yland/Hissi/issues/25
 [#31]: https://github.com/a11yland/Hissi/issues/31
 [#35]: https://github.com/a11yland/Hissi/issues/35
+[#36]: https://github.com/a11yland/Hissi/issues/36
