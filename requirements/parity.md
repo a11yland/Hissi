@@ -49,6 +49,8 @@ yet tracked.
 | FR22 | ✓ CarPlay app (driving task category); directions open in Apple Maps on the car's screen. Checked in a car on 2026-12-26, with VoiceOver | ○ Android Auto, postponed |
 | FR23 | ✓ | ✓ one column only; no nearby widget (see below), the nearby launcher shortcut opens the nearby screen |
 | FR24 | ✓ | ✓ the search field's own close button is gone; its X only clears the query |
+| FR25 | ✓ | ✓ the buttons also work with a keyboard |
+| FR26 | ✓ swipe "Entfernen". The undo stays until it is closed, another favorite is removed or the favorites are left. The status of the restored favorite is refreshed at once | ✓ star in the list. The undo goes after 10 s; with a screen reader on it stays until dismissed. The favorite returns with its last status |
 
 ## Platform-specific
 
