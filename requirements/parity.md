@@ -46,7 +46,7 @@ yet tracked.
 | FR19d | ✓ beside the list where the width is regular (iPad, Mac, iPhone Duo's inner display) | ✓ |
 | FR20 | ✓ Shortcuts app, Spotlight, Siri | ◐ launcher shortcuts open nearby or favorites but report no status. Google Assistant actions postponed ("effectively dead", [`android-plan.md`][android-plan]) |
 | FR21a | ◐ only inside a live status the user started (FR21). A failed update keeps the last known state, so nothing is repeated | ✓ alerts the user turns on and that keep running, checked every 30 min, one notification channel. A failed update keeps the last known state, so nothing is repeated |
-| FR22 | ✓ CarPlay app (driving task category); directions open in Apple Maps on the car's screen. Checked in a car on 2026-12-26; not checked with VoiceOver | ○ Android Auto, postponed |
+| FR22 | ✓ CarPlay app (driving task category); directions open in Apple Maps on the car's screen. Checked in a car on 2026-12-26, with VoiceOver | ○ Android Auto, postponed |
 | FR23 | ✓ | ✓ one column only; no nearby widget (see below), the nearby launcher shortcut opens the nearby screen |
 | FR24 | ✓ | ✓ the search field's own close button is gone; its X only clears the query |
 
