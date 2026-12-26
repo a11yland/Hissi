@@ -48,6 +48,7 @@ yet tracked.
 | FR21a | ◐ only inside a live status the user started (FR21). A failed update keeps the last known state, so nothing is repeated | ✓ alerts the user turns on and that keep running, checked every 30 min, one notification channel. A failed update keeps the last known state, so nothing is repeated |
 | FR22 | ✓ CarPlay app (driving task category); directions open in Apple Maps on the car's screen. Not checked in a real car or with VoiceOver | ○ Android Auto, [#35] |
 | FR23 | ✓ | ✓ one column only; no nearby widget (see below), the nearby launcher shortcut opens the nearby screen |
+| FR24 | ✓ | ✓ the search field's own close button is gone; its X only clears the query |
 
 ## Platform-specific
 
