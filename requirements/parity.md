@@ -10,7 +10,8 @@ Both columns were checked row by row against the code on each app's `main` on
 2026-12-05, by reading it. What only shows on a device is not verified:
 StandBy, Smart Stack, iCloud and backup restore, screen reader behavior,
 background limits, real target sizes. FR14a was checked later, once it had
-landed on both `main` branches ([#25]).
+landed on both `main` branches ([#25]); FR10, FR16, FR16a and Q6 (iOS) again
+on 2026-12-27, after the fixes of 1.7.0.
 
 A gap with an open issue links to it; a gap without one is postponed or not
 yet tracked.
@@ -29,7 +30,7 @@ yet tracked.
 | FR7 | ✓ | ✓ |
 | FR8 | ✓ | ✓ reason on the detail screen |
 | FR9 | ✓ | ✓ "Geprüft" and "Datenstand", warning after 14 days |
-| FR10 | ◐ every favorite keeps its status and check time. A notice under the headline says how many were not updated and how old their status is; it is announced when it appears and after a manual refresh. No mark per elevator ([#31]) | ◐ every favorite keeps its status and check time. A card above the list says how many were not updated and how old their status is; it is announced when it appears and after a manual refresh. No mark per elevator ([#31]) |
+| FR10 | ✓ every favorite keeps its status and check time. A notice under the headline says how many were not updated and how old their status is; it is announced when it appears and after a manual refresh. Each affected row carries the mark "Nicht aktualisiert" (symbol and words), also in its spoken sentence | ✓ every favorite keeps its status and check time. A card above the list says how many were not updated and how old their status is; it is announced when it appears and after a manual refresh. Each affected row carries the mark "Nicht aktualisiert", also in its spoken sentence |
 | FR11 | ✓ offline search from the shipped station list. After a failed update, favorites, widgets and complications keep the saved status; nearby rows (which show no check time) turn unknown | ✓ offline search from the shipped station list. After a failed update, favorites, their widget and alerts keep the saved status; nearby rows (which show no check time) turn unknown |
 | FR12 | ✓ Apple Maps, Look Around preview | ✓ opens the maps app, Street View preview |
 | FR13 | ✓ complications, lock screen widgets, StandBy, Smart Stack | ✓ small widget (icon, count, word); there is no watch or lock screen view |
@@ -64,7 +65,7 @@ yet tracked.
 | FR15 | ✓ | – Wear OS not decided ([#13]) |
 | FR15a | ✓ | – |
 | FR15b | ✓ | – |
-| FR16, FR16a | ◐ watch complications as specified, except the inline nearby complication (location icon, no logo). The iPhone lock screen widgets show the app name ("Hissi" in rectangular, "Hissi: …" inline and in VoiceOver) ([#20]) | – |
+| FR16, FR16a | ✓ the logo, never the name: on the iPhone lock screen widgets, in the watch complications (the inline nearby complication included) and in VoiceOver's sentence | – |
 | FR20a | ✓ | – |
 | FR21c | ✓ | – Wear OS not decided ([#13]) |
 
@@ -77,7 +78,7 @@ yet tracked.
 | Q3 | ✓ | ✓ no account, no tracking, no server of ours; Android's backup is not turned off (FR4a) |
 | Q4 | ✓ | ✓ same request logic as iOS |
 | Q5 | ✓; the 2 h target is not checked on a device | ✓; the 2 h target is not checked on a device, and without alerts there is no background work besides the widget update. Battery savers of some phone makers are the main risk. The alerts section points to the battery exemption and, for makers with their own autostart manager, to a guide on hissi.app (steps not checked on devices) |
-| Q6 | ◐ a unit test checks contrast; a few controls stay below 44 pt (known barriers in the repo's `ACCESSIBILITY.md`; [#7]) | ◐ a unit test checks contrast; the accent color on its tinted background reaches only 6.5:1. Targets are 48 or 44 dp on the listed controls, at least 24 dp elsewhere |
+| Q6 | ✓ a unit test checks contrast; the controls that were below 44 pt are at least 44 pt tall. Not checked on a device at the largest text sizes (known barriers in the repo's `ACCESSIBILITY.md`) | ◐ a unit test checks contrast; the accent color on its tinted background reaches only 6.5:1. Targets are 48 or 44 dp on the listed controls, at least 24 dp elsewhere |
 
 Data requirements (D1–D4) hold for both apps: same provider, same shipped
 station list (built in Hissi-iOS, copied to Hissi-Android for each release).
@@ -93,11 +94,8 @@ station list (built in Hissi-iOS, copied to Hissi-Android for each release).
 
 [android-plan]: https://github.com/a11yland/Hissi-Android/blob/main/docs/android-plan.md
 [#3]: https://github.com/a11yland/Hissi/issues/3
-[#7]: https://github.com/a11yland/Hissi/issues/7
 [#13]: https://github.com/a11yland/Hissi/issues/13
-[#20]: https://github.com/a11yland/Hissi/issues/20
 [#25]: https://github.com/a11yland/Hissi/issues/25
-[#31]: https://github.com/a11yland/Hissi/issues/31
 [#38]: https://github.com/a11yland/Hissi/issues/38
 [#39]: https://github.com/a11yland/Hissi/issues/39
 [#40]: https://github.com/a11yland/Hissi/issues/40
