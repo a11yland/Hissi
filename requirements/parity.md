@@ -23,7 +23,7 @@ yet tracked.
 | FR2 | ✓ | ✓ same grouping logic as iOS |
 | FR3 | ✓ | ✓ |
 | FR4 | ✓ iPhone, iPad and Mac manage favorites; widgets, watch and complications show them | ✓ the app manages favorites; widgets show them |
-| FR4a | ✓ iCloud | ○ postponed, no sync storage chosen yet. Android's own backup is not turned off, so it may restore favorites: by default, not by design |
+| FR4a | ✓ iCloud | ○ no sync, and no backup by design: Android's own backup is not turned off, so it may restore favorites, together with everything else the app stores. Planned: a backup limited to the favorites and an optional sync to a file the user chooses ([#38]) |
 | FR5 | ✓ | ✓ on return to the app, pull to refresh, widget update every 30 min; background updates only with alerts on |
 | FR6 | ✓ widgets and watch get changes at once | ✓ widgets get changes at once; no watch |
 | FR7 | ✓ | ✓ |
@@ -45,12 +45,17 @@ yet tracked.
 | FR19c | ✓ the nearest station when small, the nearest three when medium, eight when large, sorted by distance only. Every station shows "unknown" 2 hours after the last successful status request; the widget changes by itself at that time | – no nearby widget. With the "while in use" permission Android gives a widget no position while the app is in the background, so it mostly showed "location not available"; removed in 1.6. A launcher shortcut opens nearby instead (see "Deliberate differences") |
 | FR19d | ✓ beside the list where the width is regular (iPad, Mac, iPhone Duo's inner display) | ✓ |
 | FR20 | ✓ Shortcuts app, Spotlight, Siri | ◐ launcher shortcuts open nearby or favorites but report no status. Google Assistant actions postponed ("effectively dead", [`android-plan.md`][android-plan]) |
-| FR21a | ◐ only inside a live status the user started (FR21). A failed update keeps the last known state, so nothing is repeated | ✓ alerts the user turns on and that keep running, checked every 30 min, one notification channel. A failed update keeps the last known state, so nothing is repeated |
+| FR21 | ✓ Live Activity on the lock screen and in the Dynamic Island. A trip shows "ended" at its end time by itself and is removed when the app next runs; "until repaired" ends at the first update with nothing broken | ○ ([#40]) |
+| FR21a | ◐ only inside a live status the user started (FR21). A failed update keeps the last known state, so nothing is repeated. No standing alerts, no quiet hours ([#40]) | ◐ alerts the user turns on and that keep running, checked every 30 min, one notification channel. A failed update keeps the last known state, so nothing is repeated. No quiet hours ([#40]) |
+| FR21b | ✓ out-of-date marker on the lock screen, on the watch and in every Dynamic Island view | ○ ([#40]) |
 | FR22 | ✓ CarPlay app (driving task category); directions open in Apple Maps on the car's screen. Checked in a car on 2026-12-26, with VoiceOver | ○ Android Auto, postponed |
 | FR23 | ✓ | ✓ one column only; no nearby widget (see below), the nearby launcher shortcut opens the nearby screen |
 | FR24 | ✓ | ✓ the search field's own close button is gone; its X only clears the query |
 | FR25 | ✓ | ✓ the buttons also work with a keyboard |
 | FR26 | ✓ swipe "Entfernen". The undo stays until it is closed, another favorite is removed or the favorites are left. The status of the restored favorite is refreshed at once | ✓ star in the list. The undo goes after 10 s; with a screen reader on it stays until dismissed. The favorite returns with its last status |
+| FR27 | ○ ([#39]) | ○ ([#39]) |
+| FR28 | ◐ the bell opens the live status only and shows whether it runs ([#40]) | ◐ the bell opens the alerts only and shows whether they are on ([#40]) |
+| FR29 | ○ nothing says when Background App Refresh is off or paused; the bell is hidden while Live Activities are off ([#40]) | ✓ the alerts sheet says when notifications are off and points to the battery exemption (Q5) |
 
 ## Platform-specific
 
@@ -61,7 +66,7 @@ yet tracked.
 | FR15b | ✓ | – |
 | FR16, FR16a | ◐ watch complications as specified, except the inline nearby complication (location icon, no logo). The iPhone lock screen widgets show the app name ("Hissi" in rectangular, "Hissi: …" inline and in VoiceOver) ([#20]) | – |
 | FR20a | ✓ | – |
-| FR21, FR21b, FR21c | ✓ a trip shows "ended" at its end time by itself and is removed when the app next runs; "until repaired" ends at the first update with nothing broken. Out-of-date marker on the lock screen, on the watch and in every Dynamic Island view | – replaced by standing alerts (FR21a); a live status the user can start is postponed |
+| FR21c | ✓ | – Wear OS not decided ([#13]) |
 
 ## Quality
 
@@ -93,3 +98,6 @@ station list (built in Hissi-iOS, copied to Hissi-Android for each release).
 [#20]: https://github.com/a11yland/Hissi/issues/20
 [#25]: https://github.com/a11yland/Hissi/issues/25
 [#31]: https://github.com/a11yland/Hissi/issues/31
+[#38]: https://github.com/a11yland/Hissi/issues/38
+[#39]: https://github.com/a11yland/Hissi/issues/39
+[#40]: https://github.com/a11yland/Hissi/issues/40
