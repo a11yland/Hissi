@@ -87,7 +87,7 @@ station list (built in Hissi-iOS, copied to Hissi-Android for each release).
 
 | Topic | iOS | Android | Why |
 |---|---|---|---|
-| Disruption alerts | live status the user starts, 2 h or until repaired | standing alerts | Both alert from the device, without a push server. Without one, an iOS Live Activity cannot run permanently; Android background work can |
+| Disruption alerts | live status the user starts, 2 h or until repaired | standing alerts, and a live status for 2 h or until the user stops it | Both alert from the device, without a push server. Without one, an iOS Live Activity cannot run permanently; Android background work can |
 | Watch | watchOS app and complications | none | Wear OS: decide after v1; mirrored notifications cover the basic need |
 | Nearby on the home screen | nearby widget (FR19c) | launcher shortcut that opens nearby in the app | iOS extends the app's location permission to its widgets. Android gives a widget a position in the background only with "Allow all the time", which needs a second permission dialog and Play's review for background location |
 | Answers via voice and shortcuts | App Intents | launcher shortcuts only | Google Assistant actions are effectively dead ([`android-plan.md`][android-plan]); the widget answers without opening the app |
